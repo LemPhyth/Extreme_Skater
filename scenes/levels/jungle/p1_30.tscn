@@ -1,0 +1,6354 @@
+[gd_scene load_steps=39 format=3]
+[ext_resource type="Script" path="res://scripts/world/level_scene.gd" id="1_res"]
+[ext_resource type="PackedScene" path="res://scenes/world/ParallaxTheme1.tscn" id="2_res"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mountain.tscn" id="3_res"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rail.tscn" id="4_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/DestructibleTrunk.tscn" id="5_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/SignPost.tscn" id="6_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Spikes.tscn" id="7_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/BoostPad.tscn" id="8_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/AwesomeArea.tscn" id="9_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/CoinToken.tscn" id="10_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/SlowDowner.tscn" id="11_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/CameraZone.tscn" id="12_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/AmbientBird.tscn" id="13_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Checkpoint.tscn" id="14_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/RopeSlide.tscn" id="15_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/RopeSwing.tscn" id="16_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/BoundaryHazard.tscn" id="17_res"]
+[ext_resource type="PackedScene" path="res://scenes/entities/GoalGate.tscn" id="18_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Underground_Bush.png" id="19_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Dinosaur_Spine.png" id="20_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/WoodStructure.png" id="21_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/FallingHerbs.png" id="22_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Grass_A.png" id="23_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Dinosaur_Teeth.png" id="24_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Dinosaur_RibBack.png" id="25_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Leaves_Big.png" id="26_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Cristals_Big.png" id="27_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Dinosaur_RibFront.png" id="28_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Rock_C.png" id="29_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Dinosaur_SkullLower.png" id="30_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Rock_A.png" id="31_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Leaves_Small.png" id="32_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Dinosaur_SkullUpper.png" id="33_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/TreeTrunk_Tile.png" id="34_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Branch_Big.png" id="35_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/TreeTrunk.png" id="36_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Rock_B.png" id="37_res"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Stump.png" id="38_res"]
+
+[node name="p1_30" type="Node2D"]
+script = ExtResource("1_res")
+level_id = "p1_30_Export"
+level_name = "Land During Time"
+world_theme = 0
+spawn_velocity = Vector2(923.077, -225.962)
+spawn_angle_deg = 0.0
+mission_texts = PackedStringArray("Collect the coins on top of spikes.", "Finish the run going left.", "Finish the run under 80 seconds.")
+mission_graph_json = "{\"53\":{\"areas\":[54],\"Type\":21,\"difficulty\":2,\"description\":\"Finish the run going left.\",\"ID\":53},\"524\":{\"areas\":[119],\"Type\":21,\"difficulty\":0,\"ID\":524},\"85\":{\"areas\":[86],\"Type\":21,\"difficulty\":1,\"description\":\"Collect the coins on top of spikes.\",\"ID\":85},\"857\":{\"testType\":3,\"Type\":24,\"difficulty\":3,\"description\":\"Finish the run under 80 seconds.\",\"links\":[524],\"ID\":857,\"testValue\":80}}"
+
+[node name="Parallax" parent="." instance=ExtResource("2_res")]
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(-368.986, -1071.894)
+
+[node name="DecorationsBack" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Rails" type="Node2D" parent="."]
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="DecorationsFront" type="Node2D" parent="."]
+z_index = 25
+
+[node name="Mountain_17" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(4503.624, 281.503, 4574.163, 245.483, 4690.302, 227.227, 4830.207, 208.477, 4972.045, 170.977, 5123.991, 116.059, 5293.023, 51.394, 5455.514, -31.77, 5587.835, -142.181, 5668.244, -302.771, 5714.49, -502.007, 5762.18, -696.946, 5846.918, -844.643, 6000.214, -935.057, 6195.74, -990.621, 6382.348, -1017.106, 6508.888, -1020.28, 6554.158, -990.429, 6547.958, -928.227, 6515.644, -855.027, 6482.572, -792.181, 6447.107, -748.039, 6398.526, -710.326, 6348.546, -669.463, 6308.888, -615.865, 6286.005, -537.699, 6272.539, -443.168, 6259.484, -352.749, 6237.835, -286.918, 6202.206, -256.799, 6158.394, -249.582, 6114.171, -249.85, 6077.309, -242.181, 6047.312, -222.095, 6020.894, -197.938, 6001.63, -173.534, 5993.098, -152.707, 6002.679, -138.933, 6026.322, -129.352, 6050.458, -118.291, 6061.519, -100.076, 6054.282, -68.888, 6036.519, -29.188, 6014.15, 9.279, 5993.098, 36.766, 5974.348, 44.126, 5954.94, 38.74, 5934.875, 35.656, 5914.15, 49.924, 5897.086, 89.233, 5882.243, 144.332, 5860.984, 204.858, 5824.677, 260.451, 5761.519, 315.118, 5679.282, 372.128, 5598.69, 420.011, 5540.466, 447.293, 5517.934, 440.282, 5517.44, 408.641, 5519.249, 375.932, 5503.624, 365.714, 5461.786, 393.757, 5405.434, 444.332, 5345.544, 493.756, 5293.098, 518.345, 5250.232, 502.494, 5211.354, 461.931, 5175.849, 419.969, 5143.098, 399.924, 5113.493, 415.117, 5087.177, 450.747, 5063.164, 487.938, 5040.466, 507.819, 5020.956, 499.657, 5004.446, 475.418, 4986.868, 450.274, 4964.15, 439.398, 4933.147, 451.178, 4896.716, 476.076, 4859.792, 502.371, 4827.309, 518.345, 4801.013, 517.112, 4778.131, 506.174, 4756.811, 495.401, 4735.203, 494.661, 4714.479, 517.071, 4695.071, 553.872, 4674.019, 582.12, 4648.361, 578.872, 4601.876, 526.98, 4541.289, 442.358, 4498.053, 351.651)
+
+[node name="Mountain_31" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 1
+points = PackedVector2Array(4740.762, -2346.269, 4542.338, -2661.331, 4555.577, -2857.38, 5110.438, -2697.986, 5785.206, -2309.232, 6397.261, -1617.464, 6559.28, -985.457, 5354.078, -845.867, 4188.622, -915.393, 4179.184, -950.487, 4324.757, -1004.442, 4566.517, -1070.042, 4845.638, -1140.07, 5103.296, -1207.312, 5280.667, -1264.55, 5422.382, -1330.758, 5508.759, -1387.093, 5560.937, -1444.359, 5600.05, -1513.363, 5637.571, -1642.232, 5639.342, -1785.563, 5597.682, -1892.339, 5498.162, -1920.255, 5355.21, -1911.614, 5204.435, -1942.307, 4959.594, -2115.467)
+
+[node name="Mountain_83" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(-196.206, 1720.51, -901.954, 1287.799, -1230.102, 663.762, -1071.299, 22.453, -642.218, -481.841, -44.238, -559.145, 486.115, -442.466, 619.22, -259.006, 532.99, -36.216, 408.437, 53.547, 221.086, 137.621, 33.102, 223.281, -93.349, 317.802, -144.935, 433.288, -153.728, 562.473, -125.673, 683.57, -66.712, 774.796, 24.529, 826.713, 150.234, 852.149, 305.672, 862.718, 486.115, 870.034, 618.717, 873.381, 762.07, 871.831, 917.238, 867.113, 1085.281, 860.962, 1267.261, 855.108, 1464.24, 851.284, 1699.198, 844.713, 1975.88, 833.053, 2266.499, 821.691, 2543.269, 816.012, 2778.403, 821.404, 2944.112, 843.251, 3060.43, 919.616, 3070.102, 1031.625, 3012.018, 1147.067, 2925.064, 1233.727, 2731.754, 1284.961, 2236.71, 1335.51, 1041.849, 1600.418)
+
+[node name="Mountain_121" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(1472.882, 533.114, 1412.965, 382.789, 1619.089, 186.506, 1769.12, 135.981, 1973.531, 85.866, 2208.073, 38.338, 2448.491, -4.423, 2670.534, -40.24, 2849.949, -66.935, 2993.709, -86.478, 3122.61, -101.009, 3233.135, -108.594, 3321.77, -107.305, 3384.998, -95.209, 3419.304, -70.375, 3287.383, 102.46, 3074.036, 315.216, 3050.284, 510.541, 2991.987, 631.137, 2906.607, 617.267, 2795.425, 568.598, 2664.769, 505.638, 2520.969, 448.901, 2370.355, 418.895, 2191.815, 428.219, 1981.13, 463.197, 1769.967, 504.936, 1589.994, 534.54)
+
+[node name="Mountain_157" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(6616.385, -157.083, 6908.318, -839.861, 7325.475, -1480.352, 7468.836, -1572.774, 7634.617, -1623.707, 7802.834, -1639.56, 7953.506, -1626.738, 8066.649, -1591.651, 8122.282, -1540.705, 7941.648, -1238.931, 7568.074, -799.482, 7172.892, -207.721, 6821.363, 241.557, 6627.887, 190.006)
+
+[node name="Mountain_170" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 1
+points = PackedVector2Array(8530.994, -2770.013, 8570.542, -2932.874, 8694.152, -3070.013, 8778.477, -3136.664, 8880.243, -3218.518, 8953.652, -3324.742, 9040.128, -3465.651, 9122.337, -3588.399, 9182.946, -3640.14, 9214.817, -3590.172, 9228.032, -3472.218, 9231.095, -3330.063, 9232.504, -3207.495, 9236.733, -3087.179, 9232.988, -2975.738, 9210.281, -2854.718, 9142.856, -2591.035, 9017.407, -2415.735, 8751.948, -2546.688)
+
+[node name="Mountain_229" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(-1103.796, -277.49, -1327.748, -403.67, -1384.23, -597.054, -1373.036, -631.438, -1339.674, -658.871, -1291.515, -681.398, -1235.93, -701.063, -1180.289, -719.912, -1131.966, -739.991, -1009.361, -802.163, -877.729, -853.55, -779.871, -868.582, -553.245, -910.207, -377.97, -955.143, -142.587, -1018.702, 119.46, -1089.751, 374.727, -1157.158, 589.77, -1209.791, 731.146, -1236.516, 766.076, -1176.548, 567.485, -1030.945, 333.333, -863.384, -16.299, -672.183, -579.007, -432.441)
+
+[node name="Mountain_234" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(4018.721, -1633.653, 3992.385, -1725.888, 3963.303, -1810.778, 3958.522, -1884.379, 4005.084, -1942.743, 4079.021, -1975.182, 4184.208, -2004.528, 4308.208, -2027.686, 4438.585, -2041.565, 4562.901, -2043.069, 4668.719, -2029.107, 4854.17, -1939.384, 5015.378, -1800.167, 5114.172, -1670.017, 5142.152, -1593.244, 5137.948, -1521.738, 5092.787, -1454.999, 4997.891, -1392.53, 4888.334, -1346.431, 4737.137, -1294.204, 4565.137, -1243.948, 4393.168, -1203.763, 4242.068, -1181.75, 4132.673, -1186.008, 4049.011, -1255.17, 4022.473, -1377.605, 4022.548, -1516.152)
+
+[node name="Mountain_238" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(894.111, 712.604, 562.918, 733.194, 343.278, 674.826, 220.959, 517.881, 234.865, 350.659, 355.294, 291.462, 547.655, 254.949, 773.833, 230.659, 1211.824, 206.631, 1617.167, 220.659, 1871.316, 293.038, 1894.945, 405.104, 1639.379, 511.276, 1241.745, 631.122)
+
+[node name="Mountain_256" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(856.495, -889.976, 477.313, -978.5, 558.642, -1182.015, 1065.244, -1361.482, 1807.783, -1562.827, 2384.231, -1670.956, 2686.299, -1619.433, 2822.276, -1474.694, 2715.0, -1320.957, 2199.865, -1156.517, 1441.477, -983.079)
+
+[node name="Mountain_301" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(3552.348, -2751.497, 3497.476, -2836.243, 3452.214, -2989.866, 3492.429, -3126.395, 3798.11, -3269.639, 4201.808, -3347.448, 4618.495, -3323.186, 4926.03, -3198.865, 4935.764, -2876.993, 4762.198, -2619.446, 4542.055, -2684.564, 4257.651, -2854.73, 4020.015, -2985.454, 3875.271, -3024.909, 3777.296, -3024.923, 3698.75, -2996.489, 3609.215, -2851.251)
+
+[node name="Mountain_345" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(10255.071, 756.333, 8443.67, 1210.082, 6752.2, 944.124, 6904.604, -265.924, 7554.68, -1473.183, 7654.661, -1600.682, 7742.919, -1631.264, 7822.179, -1588.863, 7895.162, -1497.411, 7964.592, -1380.842, 8033.191, -1263.087, 8096.467, -1120.298, 8151.342, -928.557, 8202.663, -711.698, 8255.278, -493.555, 8314.036, -297.962, 8383.782, -148.753, 8467.761, -44.624, 8562.743, 33.752, 8663.868, 89.578, 8766.271, 126.058, 8865.094, 146.395, 8955.471, 153.792, 9041.873, 143.169, 9129.085, 110.95, 9212.714, 62.587, 9288.369, 3.535, 9351.658, -60.75, 9398.189, -124.815, 9422.559, -192.462, 9427.198, -268.814, 9419.471, -350.401, 9406.742, -433.749, 9396.375, -515.389, 9395.733, -591.848, 9404.943, -646.206, 9418.141, -677.856, 9433.699, -707.798, 9449.996, -757.028, 9465.404, -846.546, 9478.3, -997.349, 9480.292, -1242.654, 9471.003, -1572.308, 9460.826, -1942.248, 9460.155, -2308.416, 9479.386, -2626.749, 9528.911, -2853.188, 9908.341, -3061.279, 10295.954, -2987.014, 10411.746, -3002.647, 10412.037, -2584.009, 10559.739, -900.387)
+
+[node name="Mountain_356" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(6562.245, -992.392, 6403.434, -1222.949, 6427.68, -1654.349, 6907.793, -2195.282, 7468.371, -2762.471, 7689.657, -3120.817, 7851.882, -3452.927, 7977.52, -3634.47, 8055.583, -3609.51, 8114.549, -3479.038, 8149.968, -3305.506, 8157.387, -3151.368, 8133.322, -3069.237, 8082.116, -2987.196, 8019.126, -2904.521, 7959.708, -2820.491, 7919.218, -2734.382, 7913.014, -2645.47, 7951.809, -2549.997, 8025.461, -2447.789, 8118.042, -2343.502, 8213.623, -2241.791, 8296.275, -2147.313, 8350.07, -2064.722, 8379.735, -1989.403, 8398.959, -1916.706, 8405.254, -1851.241, 8396.133, -1797.618, 8369.107, -1760.446, 8321.69, -1744.334, 8198.539, -1789.332, 8024.872, -1893.052, 7831.382, -1990.372, 7648.759, -2016.174, 7476.755, -1940.301, 7301.813, -1801.748, 7134.658, -1639.119, 6986.013, -1491.015, 6856.49, -1337.293, 6741.118, -1167.509, 6642.251, -1034.823)
+
+[node name="Mountain_366" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(1582.807, -2493.73, 2153.625, -2497.463, 2290.33, -2312.104, 2209.809, -2239.948, 2055.75, -2151.033, 1850.255, -2051.649, 1615.43, -1948.085, 1373.376, -1846.629, 1146.197, -1753.572, 681.738, -1576.451, 188.366, -1407.766, -258.146, -1270.965, -463.419, -1214.113, -671.64, -1160.052, -868.145, -1113.963, -1038.273, -1081.024, -1167.363, -1066.414, -1240.752, -1075.313, -1200.319, -1235.553, -745.964, -1539.525, 405.125, -2056.992)
+
+[node name="Mountain_461" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(4214.47, -841.55, 4199.482, -928.226, 4240.772, -962.416, 4376.704, -977.26, 4530.731, -924.457, 4647.582, -777.45, 4701.807, -504.14, 4683.35, 37.843, 4490.772, 544.251, 4127.696, 665.44, 3652.303, 685.222, 3268.891, 679.979, 3058.552, 677.292, 2940.193, 649.58, 2874.834, 590.477, 2854.175, 414.826, 2957.773, 218.465, 3234.293, 49.309, 3557.773, -36.707, 3642.954, -13.2, 3722.918, 40.815, 3798.955, 110.06, 3872.353, 179.257, 3944.403, 233.128, 4016.394, 256.396, 4092.893, 247.522, 4173.782, 218.419, 4253.323, 173.991, 4325.776, 119.14, 4385.401, 58.767, 4426.459, -2.225, 4448.542, -104.364, 4436.243, -223.211, 4406.122, -345.912, 4374.735, -459.612, 4322.444, -602.183, 4258.092, -736.371)
+
+[node name="Mountain_509" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(1956.494, 1342.023, 1993.812, 1112.918, 2598.641, 865.984, 2877.952, 837.497, 3243.168, 825.909, 3646.147, 828.109, 4038.745, 840.987, 4372.82, 861.43, 4600.23, 886.328, 4831.37, 1023.77, 4494.999, 1179.042, 3179.035, 1308.579)
+
+[node name="Mountain_664" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 1
+points = PackedVector2Array(9603.521, -2851.154, 9515.759, -2905.166, 9476.757, -2937.579, 9457.398, -2988.68, 9441.965, -3090.51, 9446.176, -3211.029, 9488.078, -3294.402, 9576.698, -3311.913, 9703.009, -3292.278, 9857.973, -3265.817, 9943.252, -3256.333, 10033.963, -3246.645, 10131.838, -3235.251, 10238.607, -3220.648, 10356.002, -3201.331, 10485.753, -3175.798, 10658.826, -3143.923, 10880.029, -3106.884, 11111.859, -3065.131, 11316.809, -3019.117, 11457.373, -2969.292, 11496.046, -2916.107, 10941.959, -2680.69, 10188.468, -2519.225, 9823.402, -2651.789)
+
+[node name="Mountain_726" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(9304.443, -4333.457, 9208.328, -4403.479, 9177.416, -4473.998, 9371.522, -4495.54, 9565.555, -4480.754, 9534.342, -4405.965, 9437.927, -4330.679, 9371.147, -4313.905)
+
+[node name="Mountain_773" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(2553.814, -1065.404, 2307.118, -1307.844, 2318.558, -1647.882, 2468.707, -1722.678, 2701.415, -1795.159, 2979.333, -1860.008, 3265.113, -1911.905, 3521.405, -1945.533, 3710.862, -1955.573, 4014.205, -1803.997, 4041.63, -1605.574, 3696.831, -1579.727, 3226.589, -1538.494, 2853.965, -1261.352)
+
+[node name="Mountain_784" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(9071.92, -189.83, 8887.384, -52.035, 8652.586, -135.135, 8489.7, -399.626, 8469.23, -775.549, 8505.185, -1299.101, 8549.641, -1833.492, 8554.68, -2241.933, 8511.412, -2414.268, 8436.569, -2539.224, 8351.308, -2628.466, 8276.781, -2693.664, 8234.144, -2746.484, 8244.551, -2798.593, 8326.079, -2855.072, 8465.423, -2907.604, 8636.655, -2947.758, 8813.854, -2967.103, 8971.092, -2957.209, 9082.445, -2909.645, 9146.804, -2823.318, 9184.684, -2704.752, 9202.604, -2556.948, 9207.083, -2382.903, 9204.64, -2185.617, 9201.792, -1968.087, 9193.715, -1363.681, 9157.948, -666.308)
+
+[node name="Mountain_795" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(3846.548, 1231.559, 3557.272, 1100.465, 3601.632, 1034.067, 3891.548, 971.559, 4157.975, 914.067, 4538.669, 836.475, 4980.752, 759.854, 5431.346, 705.279, 5837.571, 693.823, 6146.548, 746.559, 6801.207, 1448.775, 6804.275, 2073.832, 5363.707, 1751.9)
+
+[node name="Mountain_800" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(3166.736, -448.444, 3040.99, -454.978, 2922.702, -476.285, 2821.885, -513.217, 2748.554, -566.626, 2695.997, -733.956, 2716.736, -943.899, 2775.259, -1176.853, 2884.918, -1402.99, 3042.872, -1599.58, 3262.19, -1725.717, 3609.465, -1723.396, 3921.281, -1621.171, 4023.796, -1360.892, 4014.893, -1144.675, 3996.464, -1145.404, 3966.163, -1177.911, 3926.81, -1230.541, 3881.226, -1291.642, 3832.231, -1349.558, 3782.645, -1392.636, 3730.418, -1424.441, 3672.886, -1455.008, 3611.942, -1482.392, 3549.483, -1504.644, 3487.402, -1519.819, 3427.594, -1525.969, 3367.156, -1523.269, 3303.988, -1513.31, 3241.199, -1496.272, 3181.896, -1472.339, 3129.188, -1441.689, 3086.18, -1404.505, 3051.226, -1356.917, 3021.507, -1298.008, 2998.383, -1232.383, 2983.209, -1164.648, 2977.344, -1099.409, 2982.144, -1041.272, 2998.032, -987.09, 3024.006, -932.55, 3059.289, -880.505, 3103.101, -833.811, 3154.664, -795.321, 3213.2, -767.889, 3287.575, -757.243, 3380.185, -762.245, 3480.545, -775.451, 3578.174, -789.417, 3662.587, -796.699, 3723.302, -789.852, 3809.286, -689.555, 3757.645, -571.172, 3600.593, -514.232, 3374.068, -467.954)
+
+[node name="Mountain_813" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(2168.558, -2236.342, 1896.444, -2362.784, 1991.636, -2563.264, 2656.057, -2759.418, 3383.94, -2870.956, 3642.344, -2800.585, 3782.799, -2657.138, 3714.708, -2520.957, 3287.644, -2398.592, 2652.033, -2283.493)
+
+[node name="Mountain_832" parent="Terrain" instance=ExtResource("3_res")]
+mountain_theme = 0
+points = PackedVector2Array(5891.508, 732.738, 5902.648, 704.913, 5966.823, 687.918, 6043.686, 674.548, 6092.888, 657.598, 6099.282, 634.393, 6085.85, 609.027, 6069.436, 584.446, 6066.888, 563.598, 6087.248, 548.52, 6120.013, 537.223, 6152.716, 526.614, 6172.888, 513.598, 6172.451, 496.114, 6159.638, 476.223, 6146.451, 457.02, 6144.888, 441.598, 6163.232, 432.582, 6193.388, 427.723, 6222.794, 422.801, 6238.888, 413.598, 6230.951, 398.192, 6208.138, 379.098, 6187.701, 358.754, 6186.888, 339.598, 6217.186, 324.446, 6267.1, 311.276, 6319.407, 295.268, 6356.888, 271.598, 6361.842, 238.767, 6347.823, 199.418, 6344.492, 154.943, 6381.508, 106.738, 6500.599, 22.99, 6674.672, -86.316, 6830.164, -157.095, 6893.509, -125.262, 6823.853, 80.284, 6667.508, 407.363, 6481.665, 735.129, 6323.508, 942.738, 6190.96, 976.937, 6059.297, 909.184, 5951.739, 805.709)
+
+[node name="Rail_116" parent="Rails" instance=ExtResource("4_res")]
+rail_theme = 0
+points = PackedVector2Array(1201.294, 699.23, 1142.482, 709.615, 1061.985, 725.475, 966.21, 743.519, 861.565, 760.451, 754.457, 772.976, 651.294, 777.802, 542.881, 776.681, 422.253, 772.599, 299.163, 764.111, 183.362, 749.773, 84.603, 728.137, 12.639, 697.76, -32.467, 653.945, -58.505, 596.908, -67.501, 532.575, -61.481, 466.87, -42.472, 405.718, -12.501, 355.043, 38.279, 316.447, 113.458, 285.511, 201.626, 259.128, 291.373, 234.19, 371.287, 207.589, 429.959, 176.218, 466.217, 137.139, 488.957, 92.251, 501.864, 45.701, 508.626, 1.633, 512.929, -35.804, 518.461, -62.464)
+
+[node name="Rail_142" parent="Rails" instance=ExtResource("4_res")]
+rail_theme = 0
+points = PackedVector2Array(-971.186, -942.825, -489.759, -1060.199, 220.588, -1242.867, 1210.751, -1522.797, 2051.942, -1765.221)
+
+[node name="Rail_499" parent="Rails" instance=ExtResource("4_res")]
+rail_theme = 0
+points = PackedVector2Array(1226.921, -1473.453, 1772.615, -1622.622, 2402.195, -1797.682, 2603.862, -1856.657, 2765.104, -1905.79, 2912.663, -1952.651, 3073.282, -2004.807, 3226.331, -2053.623, 3392.907, -2106.28, 3556.699, -2159.679, 3701.399, -2210.719, 3810.699, -2256.298, 3868.326, -2290.915, 3902.127, -2324.312, 3918.896, -2355.352, 3925.422, -2382.9, 3928.498, -2405.818, 3934.915, -2422.97)
+
+[node name="Trunk_35" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(-1522.064, -988.076)
+rotation = 2.734
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_103" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(11400.723, -2785.866)
+rotation = 2.797
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_215" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(11844.699, -3025.762)
+rotation = 1.028
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_397" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(12029.014, -3237.527)
+rotation = 0.419
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_413" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(11125.211, -2751.173)
+rotation = 3.091
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_442" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(11572.15, -2953.213)
+rotation = 1.618
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_483" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(11278.273, -2738.928)
+rotation = 1.715
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_571" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(11533.375, -2830.764)
+rotation = 0.697
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_572" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(-1328.314, -779.743)
+rotation = 2.064
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_717" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(12078.033, -3513.998)
+rotation = -0.053
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Trunk_803" parent="Entities" instance=ExtResource("5_res")]
+position = Vector2(-1482.064, -1229.894)
+rotation = 3.929
+theme_index = 0
+is_destructible = false
+is_invisible = false
+horizontal_size = 1.0
+
+[node name="Sign_217" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(4137.041, 149.737)
+rotation = -0.316
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_311" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(4798.557, 717.543)
+rotation = 0.0
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_317" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(4267.125, -2764.631)
+rotation = -3.095
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_348" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(3944.209, -1083.903)
+rotation = 3.843
+sign_type = 3
+is_flipped = true
+
+[node name="Sign_416" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(4514.768, -1130.802)
+rotation = 0.0
+sign_type = 0
+is_flipped = false
+
+[node name="Sign_426" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(3440.642, -2206.721)
+rotation = -0.235
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_468" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(156.123, 667.682)
+rotation = 0.252
+sign_type = 1
+is_flipped = false
+
+[node name="Sign_472" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(1317.829, 778.999)
+rotation = -0.013
+sign_type = 1
+is_flipped = false
+
+[node name="Sign_508" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(351.977, 132.99)
+rotation = 6.023
+sign_type = 3
+is_flipped = false
+
+[node name="Sign_555" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(5122.113, -1755.954)
+rotation = 0.124
+sign_type = 3
+is_flipped = true
+
+[node name="Sign_637" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(5410.185, 637.511)
+rotation = 0.0
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_641" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(7896.507, -1710.795)
+rotation = 0.138
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_749" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(9296.21, -3559.592)
+rotation = 1.497
+sign_type = 2
+is_flipped = false
+
+[node name="Sign_829" parent="Entities" instance=ExtResource("6_res")]
+position = Vector2(9565.604, -3392.489)
+rotation = 0.0
+sign_type = 2
+is_flipped = false
+
+[node name="Spikes_33" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(6359.138, 256.668)
+rotation = -1.85
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_41" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(962.125, -1413.657)
+rotation = -0.57
+
+[node name="Awesome_54" parent="Entities" instance=ExtResource("9_res")]
+position = Vector2(8323.191, -2358.074)
+rotation = 0.0
+entity_id = 54
+bonus_name = "EXIT STAGE LEFT"
+bonus_points = 600
+repeatable = true
+invisible = false
+width = 481.955
+height = 200.0
+
+[node name="Boost_56" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(239.653, -1212.851)
+rotation = -0.57
+
+[node name="Coin_67" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3656.231, -2154.945)
+token_id = "A88777BD-48BD-4F1C-A250-ED9A36C07C88"
+
+[node name="Coin_68" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(1633.241, -115.862)
+token_id = "6B64EDDF-784E-459D-AB8D-C97B2F43559E"
+
+[node name="Boost_82" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(890.771, -1389.578)
+rotation = -0.57
+
+[node name="Awesome_86" parent="Entities" instance=ExtResource("9_res")]
+position = Vector2(1878.279, 150.664)
+rotation = -0.227
+entity_id = 86
+bonus_name = "HARD DECISIONS"
+bonus_points = 650
+repeatable = true
+invisible = false
+width = 419.78
+height = 200.0
+
+[node name="Coin_91" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8226.23, -2303.45)
+token_id = "33E9F11F-233F-4AE8-BD74-22544504DC44"
+
+[node name="Coin_95" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(9075.91, -3704.796)
+token_id = "7DF6E48D-93C1-4B1B-8FED-4EF81207641D"
+
+[node name="Spikes_100" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(6230.761, 454.871)
+rotation = -2.007
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_104" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2415.429, -1712.24)
+rotation = -0.297
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_105" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3555.328, -841.563)
+rotation = -3.375
+
+[node name="Coin_107" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3946.632, -2905.897)
+token_id = "0FEF5C6F-80F8-43FE-9320-89F1B2E0EDAA"
+
+[node name="Boost_111" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9266.08, -465.348)
+rotation = -1.529
+
+[node name="SlowDowner_112" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(8184.736, -2919.371)
+target_speed = 27.188
+
+[node name="Awesome_119" parent="Entities" instance=ExtResource("9_res")]
+position = Vector2(11297.118, -3286.771)
+rotation = 0.0
+entity_id = 119
+bonus_name = ""
+bonus_points = 0
+repeatable = false
+invisible = true
+width = 200.0
+height = 633.673
+
+[node name="Coin_120" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(2033.589, 486.608)
+token_id = "00350C55-9235-433E-8E74-4CB830DC505A"
+
+[node name="SlowDowner_127" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(5362.429, -1707.487)
+target_speed = 0.0
+
+[node name="Camera_128" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(1528.486, -1628.113)
+radius = 345.0
+zoom_factor = 0.967
+cam_type = 0
+cam_center_offset = Vector2(143.497, -152.956)
+
+[node name="Boost_137" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(1052.764, -1440.76)
+rotation = -0.57
+
+[node name="Spikes_146" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(1777.379, 816.175)
+rotation = 6.266
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_147" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(1568.288, 822.236)
+rotation = 6.248
+spike_theme = 0
+width = 227.056
+height = 56.0
+
+[node name="Boost_151" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3251.797, -801.913)
+rotation = -3.136
+
+[node name="Awesome_152" parent="Entities" instance=ExtResource("9_res")]
+position = Vector2(2121.039, 468.367)
+rotation = -0.122
+entity_id = 152
+bonus_name = " "
+bonus_points = 240
+repeatable = true
+invisible = false
+width = 324.717
+height = 52.608
+
+[node name="SlowDowner_153" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(8136.748, -2980.623)
+target_speed = 27.188
+
+[node name="Boost_155" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9341.738, -2521.262)
+rotation = -1.529
+
+[node name="Boost_159" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3054.104, -1286.389)
+rotation = -1.286
+
+[node name="Spikes_162" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(6099.277, 672.899)
+rotation = -2.007
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_164" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3781.997, -742.156)
+rotation = 0.838
+spike_theme = 0
+width = 108.679
+height = 56.0
+
+[node name="Boost_166" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(314.406, -1231.095)
+rotation = -0.57
+
+[node name="Spikes_173" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(1758.136, 145.962)
+rotation = 6.056
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_174" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-72.269, -1130.285)
+rotation = -0.57
+
+[node name="Spikes_175" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4703.696, -1278.219)
+rotation = 2.81
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_176" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3691.536, -1367.594)
+token_id = "AF75FB08-95C8-43AC-92A6-614ADD5B9F9A"
+
+[node name="Bird_177" parent="Entities" instance=ExtResource("13_res")]
+position = Vector2(8061.39, -2621.908)
+trigger_radius = 224.0
+bird_offset = Vector2(-10.638, 40.426)
+fly_velocity = Vector2(17.553, -67.872)
+
+[node name="Boost_181" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(5991.873, 422.871)
+rotation = -0.989
+
+[node name="Boost_183" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9330.988, -2228.678)
+rotation = -1.529
+
+[node name="Checkpoint_184" parent="Entities" instance=ExtResource("14_res")]
+position = Vector2(5081.45, -1259.668)
+spawn_velocity = Vector2(140.0, 255.962)
+spawn_angle_deg = 16.569
+
+[node name="Coin_185" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(9708.418, -3535.353)
+token_id = "F630374F-33F9-4321-8B01-A01ED73D36D0"
+
+[node name="Boost_188" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3611.307, -1446.739)
+rotation = 0.446
+
+[node name="Spikes_191" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4738.932, -2021.921)
+rotation = 0.349
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_192" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(-173.833, -1038.674)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Camera_193" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(5491.52, -1598.632)
+radius = 551.0
+zoom_factor = 0.945
+cam_type = 0
+cam_center_offset = Vector2(0.0, 0.0)
+
+[node name="Spikes_196" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(789.379, -1287.245)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="RopeSlide_199" parent="Entities" instance=ExtResource("15_res")]
+position = Vector2(9261.221, -159.35)
+end_offset = Vector2(87.57, -2897.62)
+
+[node name="Spikes_205" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4308.044, -1189.088)
+rotation = 3.002
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_209" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2971.698, -92.521)
+rotation = 6.126
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Checkpoint_210" parent="Entities" instance=ExtResource("14_res")]
+position = Vector2(9388.154, -3111.167)
+spawn_velocity = Vector2(140.0, -761.603)
+spawn_angle_deg = 90.141
+
+[node name="Camera_219" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(9375.762, -3552.313)
+radius = 575.0
+zoom_factor = 0.706
+cam_type = 0
+cam_center_offset = Vector2(0.0, 42.668)
+
+[node name="RopeSwing_221" parent="Entities" instance=ExtResource("16_res")]
+position = Vector2(9374.918, -4294.807)
+rope_length = 103.586
+
+[node name="Boost_228" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3790.687, -1341.251)
+rotation = 0.775
+
+[node name="Spikes_252" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3643.039, -1978.214)
+rotation = -0.052
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_258" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(6042.984, 331.76)
+rotation = -0.989
+
+[node name="Spikes_263" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2780.731, -58.824)
+rotation = 6.126
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_266" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9295.408, -1098.898)
+rotation = -1.529
+
+[node name="Coin_269" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(1851.851, 72.664)
+token_id = "199AD718-073F-406E-B0A5-43FF40C71FE8"
+
+[node name="Spikes_271" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3065.603, -444.631)
+rotation = 3.229
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boundary_289" parent="Entities" instance=ExtResource("17_res")]
+position = Vector2(7043.275, -3545.421)
+rotation = 1.03
+width = 1901.456
+height = 200.0
+
+[node name="Camera_290" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(11232.751, -3135.048)
+radius = 617.0
+zoom_factor = 0.706
+cam_type = 0
+cam_center_offset = Vector2(0.0, 0.0)
+
+[node name="Spikes_291" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(-565.261, -924.389)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Camera_292" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(3912.69, -2784.185)
+radius = 572.0
+zoom_factor = 0.878
+cam_type = 0
+cam_center_offset = Vector2(-28.572, 109.524)
+
+[node name="RopeSlide_298" parent="Entities" instance=ExtResource("15_res")]
+position = Vector2(3712.364, -3002.703)
+end_offset = Vector2(1782.634, 1343.506)
+
+[node name="Boost_303" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(19.51, 729.268)
+rotation = 0.39
+
+[node name="Spikes_313" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(1361.722, 841.099)
+rotation = 6.144
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_315" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2811.792, -1830.422)
+rotation = -0.244
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_319" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-661.848, -984.991)
+rotation = -0.57
+
+[node name="Coin_322" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3291.341, -1443.133)
+token_id = "5AF5FD79-0207-418D-ABB0-2218E564290E"
+
+[node name="Coin_323" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8616.022, -3059.174)
+token_id = "AA71FA16-5832-4700-97AB-0A886CF6B1C8"
+
+[node name="Boost_351" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(2972.571, 774.857)
+rotation = 0.006
+
+[node name="Spikes_355" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3177.104, -111.44)
+rotation = 6.231
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_381" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(92.281, -1172.621)
+rotation = -0.57
+
+[node name="SlowDowner_383" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(8507.645, -1853.343)
+target_speed = 27.188
+
+[node name="Boost_385" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3095.391, 775.575)
+rotation = 0.006
+
+[node name="Boost_389" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(6282.984, -61.574)
+rotation = -0.989
+
+[node name="Coin_408" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(6570.936, -551.689)
+token_id = "684EDD98-4783-4495-B95B-757BFE880B1D"
+
+[node name="Coin_411" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(6531.354, -487.106)
+token_id = "5FEAD2F6-2A5E-4663-9932-D1E430D7ADB7"
+
+[node name="Boost_414" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3390.853, -1489.116)
+rotation = 0.096
+
+[node name="Spikes_419" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4508.044, -1226.045)
+rotation = 2.897
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_421" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9299.955, -1307.989)
+rotation = -1.529
+
+[node name="Boost_422" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(380.12, -1251.095)
+rotation = -0.57
+
+[node name="Coin_423" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8812.958, -3220.042)
+token_id = "AB407123-AFE5-4FBB-B589-B465060498E9"
+
+[node name="Boost_432" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-576.554, -1008.521)
+rotation = -0.57
+
+[node name="Coin_433" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3936.875, -2971.75)
+token_id = "82E906CA-E1AA-4455-90A2-15F5DDAA94C9"
+
+[node name="Checkpoint_435" parent="Entities" instance=ExtResource("14_res")]
+position = Vector2(8855.385, 102.974)
+spawn_velocity = Vector2(1049.931, 89.018)
+spawn_angle_deg = 0.0
+
+[node name="Spikes_436" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(1934.629, 815.32)
+rotation = 6.266
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_437" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(1239.616, -1499.263)
+rotation = -0.57
+
+[node name="Boost_439" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9282.746, -722.166)
+rotation = -1.529
+
+[node name="Boost_444" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(6436.318, -319.352)
+rotation = -0.989
+
+[node name="Boost_448" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3920.62, -1175.342)
+rotation = 0.974
+
+[node name="Coin_463" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(2170.358, -215.315)
+token_id = "7866E35C-4E73-4CC0-9236-D4ED6F6477A1"
+
+[node name="Coin_475" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(9765.994, -3468.686)
+token_id = "452ED729-F54A-4043-8369-C8DB2C7E72DE"
+
+[node name="SlowDowner_481" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(8242.312, -2864.426)
+target_speed = 27.188
+
+[node name="Spikes_482" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(595.451, -1235.817)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="SlowDowner_484" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(8442.154, -1853.596)
+target_speed = 26.562
+
+[node name="Checkpoint_492" parent="Entities" instance=ExtResource("14_res")]
+position = Vector2(4911.283, 719.179)
+spawn_velocity = Vector2(1002.273, -86.364)
+spawn_angle_deg = 0.0
+
+[node name="RopeSlide_496" parent="Entities" instance=ExtResource("15_res")]
+position = Vector2(3779.655, -400.461)
+end_offset = Vector2(-3396.023, 616.483)
+
+[node name="Camera_498" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(311.517, 108.035)
+radius = 551.0
+zoom_factor = 0.945
+cam_type = 0
+cam_center_offset = Vector2(0.0, 0.0)
+
+[node name="Spikes_500" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3473.766, -483.406)
+rotation = 2.95
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_504" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(6240.764, 11.759)
+rotation = -0.989
+
+[node name="RopeSwing_506" parent="Entities" instance=ExtResource("16_res")]
+position = Vector2(8319.688, -1723.979)
+rope_length = 200.0
+
+[node name="Coin_518" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(1890.746, -166.542)
+token_id = "A241E357-FB44-4E84-ABB1-F0A3F0723FC6"
+
+[node name="Spikes_520" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(216.88, -1137.246)
+rotation = -0.192
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_527" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9335.535, -2342.315)
+rotation = -1.529
+
+[node name="Camera_528" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(3616.198, -74.637)
+radius = 500.0
+zoom_factor = 0.794
+cam_type = 0
+cam_center_offset = Vector2(148.276, -73.486)
+
+[node name="Spikes_535" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(-1251.755, -787.606)
+rotation = 0.489
+spike_theme = 0
+width = 276.303
+height = 56.0
+
+[node name="Camera_536" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(1149.612, 721.368)
+radius = 473.0
+zoom_factor = 0.945
+cam_type = 0
+cam_center_offset = Vector2(177.143, 0.0)
+
+[node name="Boost_537" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9278.201, -638.075)
+rotation = -1.529
+
+[node name="Spikes_539" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3217.246, -1917.695)
+rotation = -0.192
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Bird_542" parent="Entities" instance=ExtResource("13_res")]
+position = Vector2(8078.412, -2589.993)
+trigger_radius = 224.0
+bird_offset = Vector2(-10.638, 40.426)
+fly_velocity = Vector2(17.553, -67.872)
+
+[node name="Coin_543" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(1773.311, 88.829)
+token_id = "E3EEB844-EBD0-4885-AB68-3E59CDA341E2"
+
+[node name="Boost_544" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(595.014, -1307.014)
+rotation = -0.57
+
+[node name="Coin_546" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8480.939, -1930.656)
+token_id = "34301F37-4E5F-46BB-901D-0263783386D4"
+
+[node name="Coin_556" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3501.751, -2106.14)
+token_id = "DB687E3E-CE7E-4348-BC1A-2CB37BD3B2AD"
+
+[node name="Camera_559" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(8138.186, -1685.299)
+radius = 564.0
+zoom_factor = 0.895
+cam_type = 0
+cam_center_offset = Vector2(0.0, 0.0)
+
+[node name="Boost_560" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3105.608, -882.822)
+rotation = -2.42
+
+[node name="Boost_562" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(454.406, -1273.952)
+rotation = -0.57
+
+[node name="Spikes_568" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3671.726, -536.467)
+rotation = 2.845
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_592" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3555.328, -841.563)
+rotation = -3.282
+
+[node name="Spikes_594" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(-1480.846, -1003.97)
+rotation = 1.152
+spike_theme = 0
+width = 276.303
+height = 56.0
+
+[node name="Coin_597" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8164.693, -2377.809)
+token_id = "047E39C9-D0F9-47CE-80F4-E00771545ADB"
+
+[node name="Boost_599" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-243.821, -1087.498)
+rotation = -0.57
+
+[node name="Camera_600" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(4001.063, -1182.604)
+radius = 653.0
+zoom_factor = 0.719
+cam_type = 0
+cam_center_offset = Vector2(-34.483, 155.172)
+
+[node name="Boost_601" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-157.982, -1107.428)
+rotation = -0.57
+
+[node name="Coin_604" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(2155.421, 470.298)
+token_id = "471BB9FC-F5EC-43EE-8C7F-15BA789B524C"
+
+[node name="Coin_607" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8287.77, -2238.722)
+token_id = "B54A7AF6-9D78-4363-BE8A-1B0FF10166F7"
+
+[node name="Coin_608" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(6485.52, -407.939)
+token_id = "D70D36C0-CB6F-44F6-96AB-4500F957C8F0"
+
+[node name="Boost_610" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-410.899, -1047.656)
+rotation = -0.57
+
+[node name="Boost_613" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(740.164, -1350.848)
+rotation = -0.57
+
+[node name="Boost_614" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(6180.764, 102.871)
+rotation = -0.989
+
+[node name="Boost_615" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(168.428, -1189.667)
+rotation = -0.57
+
+[node name="Coin_616" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8718.539, -3144.476)
+token_id = "661BFE6A-6EB4-47D2-8FB3-F576F62DB170"
+
+[node name="Coin_617" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(9647.811, -3602.02)
+token_id = "01739878-0B97-45F7-940A-4940FA20ADBA"
+
+[node name="Boost_619" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(2685.974, -1938.204)
+rotation = -0.257
+
+[node name="SlowDowner_642" parent="Entities" instance=ExtResource("11_res")]
+position = Vector2(2785.886, 615.325)
+target_speed = 40.312
+
+[node name="Spikes_650" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4532.033, -2064.349)
+rotation = 0.0
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_652" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(9587.205, -3677.777)
+token_id = "4FE286BB-E91D-4146-A9A6-9F299ED08ED0"
+
+[node name="Boost_662" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9338.166, -2421.262)
+rotation = -1.529
+
+[node name="Bird_666" parent="Entities" instance=ExtResource("13_res")]
+position = Vector2(8042.242, -2589.993)
+trigger_radius = 224.0
+bird_offset = Vector2(-10.638, 40.426)
+fly_velocity = Vector2(17.553, -67.872)
+
+[node name="Boost_667" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3649.175, -866.179)
+rotation = -3.375
+
+[node name="Coin_669" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(6362.602, -197.522)
+token_id = "25AA15FA-4EEE-47BC-807C-7215A268A1DA"
+
+[node name="Boost_670" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-491.26, -1026.168)
+rotation = -0.57
+
+[node name="Camera_673" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(5735.539, 605.207)
+radius = 596.0
+zoom_factor = 0.776
+cam_type = 0
+cam_center_offset = Vector2(75.158, -207.506)
+
+[node name="Awesome_674" parent="Entities" instance=ExtResource("9_res")]
+position = Vector2(9359.043, -2916.014)
+rotation = 0.0
+entity_id = 674
+bonus_name = "FLY TO THE SKY"
+bonus_points = 430
+repeatable = true
+invisible = false
+width = 399.485
+height = 180.695
+
+[node name="Coin_677" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(1680.455, 108.472)
+token_id = "095E0511-9383-47DB-B49F-A1006595DD07"
+
+[node name="Spikes_679" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2862.971, -486.736)
+rotation = 3.456
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_683" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(523.637, -1291.901)
+rotation = -0.57
+
+[node name="Spikes_684" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4107.187, -2006.601)
+rotation = -0.314
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_687" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-324.401, -1064.976)
+rotation = -0.57
+
+[node name="Spikes_700" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3784.337, -637.781)
+rotation = 1.885
+spike_theme = 0
+width = 184.108
+height = 56.0
+
+[node name="Boost_702" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(-738.317, -961.462)
+rotation = -0.57
+
+[node name="Spikes_704" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3815.301, -1935.348)
+rotation = 0.454
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_705" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(4535.504, -2571.129)
+token_id = "FE3255E5-8FAD-4187-8A6A-960359246832"
+
+[node name="Boost_711" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(668.042, -1327.268)
+rotation = -0.57
+
+[node name="Boost_712" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(12.943, -1151.554)
+rotation = -0.57
+
+[node name="Boost_715" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(1142.695, -1470.654)
+rotation = -0.57
+
+[node name="Spikes_716" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4895.001, -1348.842)
+rotation = 2.775
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="RopeSlide_720" parent="Entities" instance=ExtResource("15_res")]
+position = Vector2(5867.664, 643.86)
+end_offset = Vector2(799.002, -1356.638)
+
+[node name="Spikes_732" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(6181.608, 561.651)
+rotation = -2.007
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_733" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(8105.719, -2447.04)
+token_id = "7ED9BA7C-D1F9-42B0-A440-ACF5D6E86CF0"
+
+[node name="Boost_741" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(5940.764, 505.093)
+rotation = -0.989
+
+[node name="Spikes_747" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(-370.976, -981.532)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_754" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2611.792, -1775.877)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_755" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3995.412, -2954.677)
+token_id = "CF02CDB5-AFF5-4FC6-957E-9EC919EF20CC"
+
+[node name="Camera_756" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(1982.367, -274.959)
+radius = 676.0
+zoom_factor = 0.781
+cam_type = 0
+cam_center_offset = Vector2(0.0, 0.0)
+
+[node name="Camera_762" parent="Entities" instance=ExtResource("12_res")]
+position = Vector2(9411.52, -398.632)
+radius = 622.0
+zoom_factor = 0.81
+cam_type = 0
+cam_center_offset = Vector2(0.0, 0.0)
+
+[node name="Boost_770" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(998.791, 769.15)
+rotation = -0.199
+
+[node name="Spikes_771" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(1963.542, 94.611)
+rotation = 6.056
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_772" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(5256.517, -1362.707)
+rotation = -3.489
+
+[node name="Spikes_775" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3428.674, -1951.981)
+rotation = -0.175
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_778" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3052.531, -1171.627)
+token_id = "422B0438-A7EF-434C-B713-06C1CEB7E783"
+
+[node name="Checkpoint_779" parent="Entities" instance=ExtResource("14_res")]
+position = Vector2(8046.912, -1651.038)
+spawn_velocity = Vector2(582.865, 81.461)
+spawn_angle_deg = -19.496
+
+[node name="Spikes_780" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(991.085, -1341.333)
+rotation = -0.227
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Checkpoint_783" parent="Entities" instance=ExtResource("14_res")]
+position = Vector2(530.033, 203.422)
+spawn_velocity = Vector2(140.0, 159.375)
+spawn_angle_deg = 9.205
+
+[node name="Coin_787" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3578.221, -2129.965)
+token_id = "05F4862B-11CB-4A2B-9F8D-17D9FAE99B94"
+
+[node name="Coin_789" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3137.635, -1363.69)
+token_id = "3DEEFE23-FA26-486E-A244-DC6C907BD00A"
+
+[node name="Coin_790" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3074.347, -976.044)
+token_id = "69E7B5A3-CCCC-4631-B9F7-5791E29F4667"
+
+[node name="Goal_792" parent="Entities" instance=ExtResource("18_res")]
+position = Vector2(11550.864, -3040.969)
+rotation = 0.022
+gate_scale = 1.0
+
+[node name="Coin_797" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(9135.27, -3761.014)
+token_id = "D0B0FC00-30B1-403D-AFFB-7045E95F9780"
+
+[node name="Boost_798" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3756.867, -895.41)
+rotation = -3.395
+
+[node name="Boost_802" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9285.02, -803.984)
+rotation = -1.529
+
+[node name="Boost_806" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(9295.408, -1210.261)
+rotation = -1.529
+
+[node name="Boost_811" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3189.559, -1435.55)
+rotation = -0.648
+
+[node name="Spikes_815" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3271.726, -450.753)
+rotation = 3.002
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_818" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(816.619, -1367.067)
+rotation = -0.57
+
+[node name="Coin_822" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(3495.836, -1446.62)
+token_id = "A2462B21-251B-4B00-8752-47D2038D4AE1"
+
+[node name="Spikes_828" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(4319.13, -2051.446)
+rotation = -0.14
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Coin_831" parent="Entities" instance=ExtResource("10_res")]
+position = Vector2(2477.499, -264.066)
+token_id = "CEDB24C8-0C5F-47D4-A574-5B1BA17BBBE5"
+
+[node name="Spikes_842" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(20.452, -1085.46)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Spikes_845" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(2327.783, 17.249)
+rotation = 6.109
+spike_theme = 0
+width = 511.201
+height = 56.0
+
+[node name="Spikes_847" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(408.666, -1184.031)
+rotation = -0.262
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_848" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3020.468, -1059.536)
+rotation = -1.822
+
+[node name="Boost_859" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(870.489, 786.131)
+rotation = -0.14
+
+[node name="Spikes_862" parent="Entities" instance=ExtResource("7_res")]
+position = Vector2(3013.609, -1879.513)
+rotation = -0.209
+spike_theme = 0
+width = 200.0
+height = 56.0
+
+[node name="Boost_866" parent="Entities" instance=ExtResource("8_res")]
+position = Vector2(3424.664, -811.074)
+rotation = -3.359
+
+[node name="Sprite_1" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(186.788, 171.508)
+rotation = 0.195
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_3" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8228.824, -840.386)
+rotation = 1.328
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_4" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3736.946, -2472.796)
+rotation = -1.126
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_7" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9467.5, -781.267)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_10" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8105.014, -1238.006)
+rotation = 1.226
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_11" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8133.586, -1161.815)
+rotation = 1.226
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_12" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8157.395, -1088.006)
+rotation = 1.226
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_13" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8181.205, -1011.815)
+rotation = 1.226
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_14" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8205.014, -928.482)
+rotation = 1.328
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_15" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8250.967, -759.022)
+rotation = 1.39
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_16" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7674.471, -1643.437)
+rotation = -0.083
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_20" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2841.198, 824.973)
+rotation = 0.0
+scale = Vector2(0.846, 0.846)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_24" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(333.164, 717.218)
+rotation = 0.494
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_25" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4818.25, 534.237)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_27" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3657.822, 692.191)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_28" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9729.205, -3297.466)
+rotation = 0.07
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_29" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(286.207, -1436.507)
+rotation = -0.022
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_30" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2906.639, -1842.817)
+rotation = 0.163
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_34" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8277.904, -1719.634)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_36" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8320.963, -1724.696)
+rotation = -0.001
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_40" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(640.329, 863.831)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_43" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5638.291, 692.948)
+rotation = 0.13
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_44" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5546.381, 642.185)
+rotation = 0.002
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_46" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5569.105, 458.519)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_47" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5511.943, 408.744)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_48" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5471.406, 429.808)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_49" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5536.701, 440.278)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_50" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5705.486, 380.892)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_51" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5745.773, 334.81)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_55" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6977.029, -1464.719)
+rotation = 0.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_57" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5159.881, 380.354)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_58" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8422.354, -856.896)
+rotation = 4.775
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_59" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2615.844, -1830.839)
+rotation = -0.196
+scale = Vector2(0.874, 0.874)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_61" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10041.33, -3261.406)
+rotation = 0.234
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_62" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10832.133, -3144.408)
+rotation = 0.234
+scale = Vector2(0.805, 0.805)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_81" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9321.49, -148.435)
+rotation = -1.411
+scale = Vector2(1.431, 1.431)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_87" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2677.841, -202.291)
+rotation = 3.287
+scale = Vector2(1.636, 1.636)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_88" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8443.781, -1278.324)
+rotation = 4.892
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_89" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-112.767, 373.947)
+rotation = 6.196
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_94" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7981.332, -2572.262)
+rotation = -0.244
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_97" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2541.608, -198.296)
+rotation = 3.232
+scale = Vector2(1.826, 1.826)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_98" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8793.654, -52.007)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_101" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(11503.194, -3028.415)
+rotation = -0.197
+scale = Vector2(1.595, 1.595)
+texture = ExtResource("27_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_108" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(510.249, -1470.772)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_109" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3848.574, -2371.334)
+rotation = 0.5
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_110" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3752.698, -504.997)
+rotation = -0.238
+scale = Vector2(1.287, 1.287)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_118" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7981.332, -2640.262)
+rotation = -2.652
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_124" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4869.996, 489.516)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_129" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8695.539, -23.891)
+rotation = -2.676
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_133" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7133.426, -1590.391)
+rotation = -0.107
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_134" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8586.551, -2975.943)
+rotation = -0.326
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_136" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10203.391, -3240.282)
+rotation = 0.234
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_140" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3132.396, -1950.946)
+rotation = 0.164
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_141" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8458.066, -230.356)
+rotation = -2.069
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_144" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8417.592, -768.8)
+rotation = 4.775
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_148" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1665.735, -1960.167)
+rotation = 2.809
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("29_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_149" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8413.621, -322.023)
+rotation = -1.752
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_150" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2845.073, -1853.657)
+rotation = -0.063
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_163" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8501.832, -312.083)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_168" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3168.528, -1959.418)
+rotation = -0.474
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_169" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-594.273, -1146.295)
+rotation = 0.003
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_172" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-95.013, -1282.899)
+rotation = -0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_178" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7550.947, -1613.046)
+rotation = -0.278
+scale = Vector2(0.836, 0.836)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_179" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-745.736, -1097.63)
+rotation = -0.014
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_190" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-1056.816, -1030.367)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_194" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-788.73, -1105.127)
+rotation = -0.061
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_195" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9178.994, -955.408)
+rotation = -0.391
+scale = Vector2(0.913, 0.913)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_198" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8599.732, -80.356)
+rotation = -2.414
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_201" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8467.891, -687.684)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_202" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6651.791, -703.609)
+rotation = -0.962
+scale = Vector2(1.484, 1.484)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_206" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-124.329, 345.927)
+rotation = 2.28
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_207" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6215.418, -262.598)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_208" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5352.764, 536.869)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_211" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2232.768, -155.649)
+rotation = 3.012
+scale = Vector2(2.058, 2.058)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_212" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8057.332, -2466.262)
+rotation = -1.075
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_213" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10419.982, -3207.379)
+rotation = 0.177
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_223" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5951.52, 69.806)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_225" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(77.609, -1343.552)
+rotation = -0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_227" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5860.719, 177.37)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_231" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4810.255, -1210.976)
+rotation = -4.489
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_233" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2729.881, -1848.625)
+rotation = -0.053
+scale = Vector2(0.824, 0.824)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_236" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3751.842, -2464.454)
+rotation = -0.474
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_237" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-913.941, -1075.064)
+rotation = 0.003
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_253" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-862.847, -1070.995)
+rotation = 0.003
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_255" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4651.932, 581.674)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_259" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5297.318, 564.959)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_262" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10314.398, -3238.349)
+rotation = 0.177
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_264" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5090.437, -1317.841)
+rotation = 2.397
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_265" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-712.773, -1114.221)
+rotation = -0.02
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_267" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3778.063, 722.749)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_270" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8705.373, -76.66)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_274" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8436.639, -1202.134)
+rotation = 4.892
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_275" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8429.496, -1116.419)
+rotation = 4.775
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_276" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8424.734, -1035.467)
+rotation = 4.775
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_277" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8427.115, -949.753)
+rotation = 4.775
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_279" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(536.872, 754.983)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_280" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6151.971, -215.776)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_281" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-1006.559, -1046.21)
+rotation = 0.021
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_285" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4385.55, -1043.068)
+rotation = 5.968
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("29_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_286" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1285.202, -1766.475)
+rotation = -0.022
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_288" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(333.537, 709.583)
+rotation = -0.019
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_293" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9309.416, -126.185)
+rotation = -1.02
+scale = Vector2(1.431, 1.431)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_299" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(253.435, -1394.156)
+rotation = -0.003
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_300" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(851.121, -1363.56)
+rotation = -0.407
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_304" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9198.137, -1551.052)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_305" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9286.678, -1331.886)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_307" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5524.19, -1778.212)
+rotation = 0.218
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_308" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2109.701, -2157.351)
+rotation = -0.043
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_310" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(383.81, 241.104)
+rotation = 3.272
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_318" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1168.586, 672.373)
+rotation = -0.246
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_321" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4759.117, 518.712)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_328" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2326.49, -179.607)
+rotation = 3.12
+scale = Vector2(2.058, 2.058)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_329" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2131.343, -113.283)
+rotation = 2.954
+scale = Vector2(1.916, 1.916)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_330" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2063.724, -65.353)
+rotation = 2.88
+scale = Vector2(1.789, 1.789)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_331" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1984.838, -36.111)
+rotation = 2.876
+scale = Vector2(1.649, 1.649)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_332" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1936.339, 16.527)
+rotation = 2.876
+scale = Vector2(1.649, 1.649)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_333" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1849.623, 23.588)
+rotation = 2.651
+scale = Vector2(1.397, 1.397)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_349" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5349.438, 584.798)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_354" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3510.889, -85.455)
+rotation = 0.062
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_359" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5107.799, 723.009)
+rotation = 0.026
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_360" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5087.512, 484.378)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_361" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5001.148, 491.521)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_362" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5058.609, 527.709)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_363" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4718.705, 535.468)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_364" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4612.633, 570.464)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_369" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-971.276, -1062.47)
+rotation = 0.021
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_371" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(110.01, 180.588)
+rotation = 2.503
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_372" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-83.674, -1109.535)
+rotation = -0.339
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_373" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(11581.162, -3013.059)
+rotation = 0.676
+scale = Vector2(1.595, 1.595)
+texture = ExtResource("27_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_377" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(11557.047, -3059.601)
+rotation = 0.354
+scale = Vector2(1.595, 1.595)
+texture = ExtResource("27_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_380" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5342.537, 682.377)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_382" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8377.93, -1145.0)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_386" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4139.476, -2900.23)
+rotation = 0.002
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_387" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3471.548, -39.998)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_388" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(383.81, 241.104)
+rotation = 2.322
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_390" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1192.455, -1751.953)
+rotation = -0.004
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_391" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3863.359, -2995.752)
+rotation = 0.015
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_392" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8922.201, -41.684)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_396" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6088.635, 654.051)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_409" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8029.332, -2502.262)
+rotation = -1.085
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_412" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6616.705, -713.923)
+rotation = -1.357
+scale = Vector2(1.484, 1.484)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_417" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-1213.66, -1029.705)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_418" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5230.752, 685.923)
+rotation = -0.303
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_420" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5277.977, 513.455)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_424" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1831.551, -2007.893)
+rotation = 4.818
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("29_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_428" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3546.125, -39.998)
+rotation = 0.075
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_430" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3425.785, -70.506)
+rotation = 0.511
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_438" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9409.236, -1210.74)
+rotation = 0.515
+scale = Vector2(0.879, 0.879)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_445" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-1110.127, -1032.816)
+rotation = 0.033
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_447" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6354.379, 256.833)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_458" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(234.347, -1384.745)
+rotation = 0.015
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_460" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9166.26, -759.975)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_464" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2428.913, 796.629)
+rotation = -0.213
+scale = Vector2(0.895, 0.895)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_467" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5316.914, 535.147)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_469" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1599.231, -1516.613)
+rotation = -0.292
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("31_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_471" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5302.498, 664.142)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_474" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4068.041, -2927.451)
+rotation = 0.005
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_477" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(750.396, -1574.865)
+rotation = 0.028
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_478" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-415.132, -1190.758)
+rotation = -0.012
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_491" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9405.393, -942.169)
+rotation = 0.515
+scale = Vector2(0.911, 0.911)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_494" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5879.568, 658.868)
+rotation = -0.595
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_495" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5863.689, 661.838)
+rotation = 0.062
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_502" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8763.582, -54.593)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_505" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9425.443, -1483.453)
+rotation = 0.515
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_511" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3142.271, -2010.573)
+rotation = -0.474
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_512" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3142.271, -2010.573)
+rotation = 0.164
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_515" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2268.59, -1734.839)
+rotation = -0.007
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_519" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5311.21, -1356.557)
+rotation = -0.242
+scale = Vector2(0.874, 0.874)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_525" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-679.698, -1116.498)
+rotation = -0.034
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_526" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2137.722, -1633.549)
+rotation = 0.318
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("31_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_529" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6560.881, -767.037)
+rotation = -0.962
+scale = Vector2(1.484, 1.484)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_531" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6177.711, 535.65)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_532" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-640.076, -1122.158)
+rotation = -0.048
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_540" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(463.543, 862.046)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_548" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(661.995, 740.26)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_549" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8601.473, -182.885)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_552" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2561.522, 794.455)
+rotation = 0.0
+scale = Vector2(0.895, 0.895)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_553" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-87.362, 395.712)
+rotation = 2.322
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_554" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9056.125, 15.748)
+rotation = -3.465
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_557" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(490.436, 836.482)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_561" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5989.34, 66.977)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_564" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4004.638, 703.283)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_565" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3955.727, 688.741)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_566" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3877.613, 716.955)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_570" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5174.19, -1373.084)
+rotation = 2.904
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_573" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1324.737, -1782.754)
+rotation = 0.005
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_574" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6749.98, -685.03)
+rotation = -1.357
+scale = Vector2(1.484, 1.484)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_577" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5335.219, 686.414)
+rotation = 0.173
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_578" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5362.617, 490.172)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_579" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5309.766, 618.551)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_580" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5335.02, 623.854)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_581" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5365.205, 596.132)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_582" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5365.205, 546.481)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_583" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5382.824, 491.036)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_584" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5209.48, 474.523)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_585" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5144.238, 350.543)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_588" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3765.143, -453.634)
+rotation = -0.238
+scale = Vector2(1.287, 1.287)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_595" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(69.729, 227.448)
+rotation = -0.18
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_598" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(723.364, -1562.637)
+rotation = 0.028
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_603" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3818.489, -2334.609)
+rotation = -0.474
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_621" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-139.517, -1275.076)
+rotation = -0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_622" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9893.5, -3284.531)
+rotation = 0.234
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_624" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5811.191, 277.287)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_629" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6883.715, -1346.423)
+rotation = -0.041
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_630" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8135.332, -2526.262)
+rotation = -2.652
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_631" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(11271.732, -3049.016)
+rotation = 0.234
+scale = Vector2(0.719, 0.719)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_634" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(489.3, 726.769)
+rotation = -0.076
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_636" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3867.005, -2410.774)
+rotation = -1.126
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_638" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1627.135, -1611.117)
+rotation = -0.316
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_640" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6747.066, -637.136)
+rotation = -0.962
+scale = Vector2(1.484, 1.484)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_644" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7149.814, -1610.707)
+rotation = -0.086
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_647" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9155.529, -220.752)
+rotation = -1.02
+scale = Vector2(1.431, 1.431)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_648" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9153.225, -175.579)
+rotation = -1.411
+scale = Vector2(1.431, 1.431)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_649" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2496.305, 794.455)
+rotation = 0.0
+scale = Vector2(0.895, 0.895)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_651" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9966.26, -3282.85)
+rotation = 0.234
+scale = Vector2(0.826, 0.826)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_653" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6260.139, -351.429)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_654" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10486.316, -3208.308)
+rotation = 0.234
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_655" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8814.982, 17.775)
+rotation = -2.931
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_663" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9179.938, -1154.282)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_678" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8521.955, -152.579)
+rotation = -2.151
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_681" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6091.596, -219.475)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_682" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6051.184, -184.242)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_689" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8937.205, 42.775)
+rotation = -3.177
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_692" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2337.512, -1800.176)
+rotation = -0.276
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_694" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-54.701, -1296.633)
+rotation = -0.01
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_701" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(766.095, 722.397)
+rotation = -0.019
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_706" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-85.716, 403.292)
+rotation = 1.455
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_709" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9193.646, -1501.21)
+rotation = -0.391
+scale = Vector2(0.879, 0.879)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_719" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2209.442, -1718.089)
+rotation = 0.11
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_721" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8049.332, -2550.262)
+rotation = -0.244
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_722" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9186.084, -1226.079)
+rotation = -0.391
+scale = Vector2(0.879, 0.879)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_723" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(519.164, -1501.705)
+rotation = -0.005
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_725" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8312.828, -1694.488)
+rotation = -0.001
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_728" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(6544.016, -729.681)
+rotation = -1.357
+scale = Vector2(1.484, 1.484)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_731" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5455.461, 657.709)
+rotation = -0.142
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_734" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(3828.711, -3005.809)
+rotation = -0.015
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_736" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8279.324, -800.11)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_738" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5171.2, -1300.885)
+rotation = -0.44
+scale = Vector2(0.824, 0.824)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_739" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8450.592, -1057.749)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_740" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10255.73, -3250.349)
+rotation = 0.234
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_744" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(937.77, -1664.089)
+rotation = 0.018
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_746" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8341.992, -1718.286)
+rotation = 0.007
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_752" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9448.787, -1403.65)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_757" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7945.332, -2648.262)
+rotation = -1.752
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_758" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8111.797, -1178.563)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_760" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4184.822, -2858.479)
+rotation = 0.003
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_763" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-820.439, -1085.603)
+rotation = -0.021
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_764" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8197.883, -676.455)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_765" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(9794.32, -3310.349)
+rotation = 0.234
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_769" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-313.141, -1223.254)
+rotation = -0.056
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_781" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8327.541, -1679.644)
+rotation = -0.001
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_791" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5080.871, -1237.222)
+rotation = 6.281
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("31_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_794" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2675.672, -1841.273)
+rotation = -0.176
+scale = Vector2(0.824, 0.824)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_799" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-1166.491, -1024.045)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_808" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5250.01, -1332.064)
+rotation = -0.176
+scale = Vector2(0.824, 0.824)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_810" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5077.65, -1423.89)
+rotation = -0.004
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_819" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(7989.742, -2522.291)
+rotation = 0.957
+scale = Vector2(1.916, 1.916)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_823" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8524.039, -2092.585)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_825" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8183.943, -954.748)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_837" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2437.893, -1794.368)
+rotation = 0.186
+scale = Vector2(1.53, 1.53)
+texture = ExtResource("25_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_838" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-451.252, -1195.329)
+rotation = -0.012
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_839" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(134.362, 226.258)
+rotation = 0.321
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_840" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2042.954, -2138.949)
+rotation = -0.004
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_843" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-535.838, -1150.421)
+rotation = 0.003
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_846" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(161.414, 200.45)
+rotation = 6.222
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_852" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(-367.317, -1215.725)
+rotation = -0.056
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_853" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10758.334, -3158.879)
+rotation = 0.164
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_854" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1603.69, -1600.675)
+rotation = -0.207
+scale = Vector2(1.26, 1.26)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_855" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2154.73, -2170.064)
+rotation = -0.014
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_856" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(1803.766, -2010.018)
+rotation = 3.275
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("31_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_860" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(4920.027, -1228.901)
+rotation = -0.314
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_131" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(5654.203, -1763.734)
+rotation = 1.123
+scale = Vector2(1.229, 1.229)
+texture = ExtResource("33_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_295" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8319.152, -1720.567)
+rotation = 0.029
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_844" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(2012.323, -1965.359)
+rotation = 0.609
+scale = Vector2(1.229, 1.229)
+texture = ExtResource("33_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_63" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8478.326, -3088.666)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_132" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10629.012, -3172.481)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_182" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10691.875, -3302.62)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_200" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10636.092, -3348.202)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_216" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10671.959, -3463.116)
+rotation = -0.524
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_278" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8475.832, -3174.508)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_284" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8418.574, -3234.648)
+rotation = -0.524
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_465" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8438.49, -3074.152)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_476" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8375.627, -2944.013)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_521" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8439.246, -3189.312)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_658" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8382.707, -3119.734)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_659" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8329.184, -3119.671)
+rotation = -2.115
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_661" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(8340.545, -3228.273)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_671" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10729.217, -3402.976)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_676" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10593.93, -3456.741)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_703" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10582.568, -3348.139)
+rotation = -2.115
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_767" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10731.711, -3317.134)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_768" type="Sprite2D" parent="DecorationsBack"]
+z_index = -20
+position = Vector2(10692.631, -3417.78)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_5" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9852.518, -3484.818)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_70" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10702.4, -3391.427)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_71" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10739.139, -3366.762)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_73" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10757.703, -3352.249)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_74" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10764.68, -3181.914)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_75" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10814.242, -3421.826)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_76" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10737.619, -3475.073)
+rotation = -1.508
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_78" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10850.828, -3407.022)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_79" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10777.879, -3455.593)
+rotation = 1.441
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_80" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10715.541, -3460.787)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_143" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10342.582, -3427.263)
+rotation = -0.236
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_187" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9859.496, -3314.483)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_242" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10234.105, -3452.08)
+rotation = 0.214
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_244" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10287.461, -3409.695)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_245" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10294.439, -3239.36)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_247" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10378.066, -3430.798)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_248" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10303.17, -3524.493)
+rotation = -0.987
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_249" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10245.299, -3518.234)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_272" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9943.123, -3505.921)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_314" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11287.449, -3388.207)
+rotation = -0.987
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_406" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10555.668, -3357.386)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_443" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11278.719, -3103.074)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_534" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11326.861, -3290.976)
+rotation = -0.236
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_569" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11271.74, -3273.409)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_626" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11362.346, -3294.511)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_627" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9868.227, -3599.616)
+rotation = -0.987
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_657" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(8302.283, -3128.918)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_668" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9907.639, -3502.385)
+rotation = -0.236
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_695" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9810.355, -3593.356)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_699" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11229.578, -3381.947)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_714" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9799.162, -3527.203)
+rotation = 0.214
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_737" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11218.385, -3315.794)
+rotation = 0.214
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_39" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9289.004, -939.637)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_204" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11475.569, -2987.735)
+rotation = 0.144
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("31_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_374" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(2012.772, -1712.36)
+rotation = 5.26
+scale = Vector2(0.966, 0.966)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_440" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(5611.729, -1495.555)
+rotation = 5.544
+scale = Vector2(0.966, 0.966)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_26" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(8326.434, -3253.692)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_660" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(8457.678, -3213.15)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_688" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10711.062, -3441.618)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_742" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10579.818, -3482.16)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_72" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10672.934, -3420.989)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_77" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10832.674, -3445.664)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_145" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9767.75, -3553.558)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_197" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(8370.062, -2899.596)
+rotation = -0.213
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_243" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10202.693, -3478.435)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_246" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10347.662, -3452.373)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_347" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9912.719, -3527.496)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_479" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11331.941, -3316.087)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_538" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(2048.782, -1997.331)
+rotation = 9.5
+scale = Vector2(0.598, 0.598)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_541" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11186.973, -3342.149)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_611" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(5701.671, -1773.645)
+rotation = 10.014
+scale = Vector2(0.598, 0.598)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_241" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10295.684, -3207.772)
+rotation = 0.116
+scale = Vector2(0.826, 0.826)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_250" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(10295.227, -3554.139)
+rotation = -0.021
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_297" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9860.635, -3291.351)
+rotation = 0.116
+scale = Vector2(0.826, 0.826)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_378" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11590.111, -2982.0)
+rotation = -0.006
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("31_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_523" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(9860.283, -3629.262)
+rotation = -0.021
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_602" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11279.506, -3417.853)
+rotation = -0.021
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_693" type="Sprite2D" parent="DecorationsBack"]
+z_index = -19
+position = Vector2(11284.799, -3046.322)
+rotation = 0.116
+scale = Vector2(0.826, 0.826)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_22" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1938.361, -1610.603)
+rotation = 2.199
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_126" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5584.425, -1484.475)
+rotation = 2.22
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_260" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1977.602, -1667.133)
+rotation = 2.169
+scale = Vector2(0.358, 0.358)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_410" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5617.697, -1535.253)
+rotation = 2.483
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_550" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1989.65, -1694.09)
+rotation = 1.937
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_590" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1947.867, -1622.26)
+rotation = 2.105
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_593" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1957.912, -1642.245)
+rotation = 2.088
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_707" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5539.462, -1443.564)
+rotation = 2.371
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_724" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5565.322, -1461.958)
+rotation = 2.453
+scale = Vector2(0.358, 0.358)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_817" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5595.344, -1509.329)
+rotation = 2.101
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_824" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1993.189, -1721.005)
+rotation = 1.818
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_863" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5630.082, -1543.789)
+rotation = 2.388
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_138" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5549.261, -1855.104)
+rotation = 1.192
+scale = Vector2(0.422, 0.422)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_186" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1876.016, -1993.317)
+rotation = 0.678
+scale = Vector2(0.422, 0.422)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_379" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(11503.617, -2976.504)
+rotation = 0.087
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("37_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_530" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1942.828, -1959.938)
+rotation = 0.399
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_708" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5591.023, -1793.186)
+rotation = 0.913
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_776" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5570.853, -1819.963)
+rotation = 1.069
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_816" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(5549.82, -1895.592)
+rotation = 1.308
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_849" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1912.098, -1973.336)
+rotation = 0.555
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_865" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(1856.593, -2028.846)
+rotation = 0.794
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_480" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(8549.342, -2960.157)
+rotation = -0.366
+scale = Vector2(0.865, 0.865)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_589" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(9258.767, -3533.184)
+rotation = 1.425
+scale = Vector2(0.865, 0.865)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_820" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(8698.412, -3093.621)
+rotation = -0.366
+scale = Vector2(0.865, 0.865)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_851" type="Sprite2D" parent="DecorationsBack"]
+z_index = -18
+position = Vector2(9514.438, -3331.776)
+rotation = -0.246
+scale = Vector2(0.865, 0.865)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_513" type="Sprite2D" parent="DecorationsBack"]
+z_index = -16
+position = Vector2(2209.745, -1653.489)
+rotation = 0.0
+scale = Vector2(0.992, 0.992)
+texture = ExtResource("37_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_130" type="Sprite2D" parent="DecorationsFront"]
+z_index = 17
+position = Vector2(5507.392, -1787.368)
+rotation = 0.03
+scale = Vector2(0.758, 0.758)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_2" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9427.33, -1343.359)
+rotation = 0.515
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_6" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4269.71, -55.814)
+rotation = 0.439
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_45" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(5534.189, 652.536)
+rotation = -0.303
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_64" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3828.672, 99.43)
+rotation = -0.507
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_106" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8464.297, -2028.294)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_135" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(5040.031, 692.327)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_139" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2711.628, 815.198)
+rotation = 0.0
+scale = Vector2(0.846, 0.846)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_156" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(7770.402, -1662.417)
+rotation = -0.017
+scale = Vector2(0.874, 0.874)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_214" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3864.738, 73.867)
+rotation = -0.669
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_220" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8768.803, -3124.702)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("38_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_224" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9163.25, -838.906)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_232" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4311.53, -41.487)
+rotation = 0.278
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_368" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8454.773, -1749.722)
+rotation = 0.323
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_370" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3893.006, 46.873)
+rotation = -0.874
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_375" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9167.148, -1081.058)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_407" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(579.981, 844.975)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_429" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3481.721, -83.633)
+rotation = 0.464
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_431" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3423.295, -80.956)
+rotation = 0.173
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_514" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9178.686, -1359.263)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_522" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9186.547, -1625.749)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_547" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(536.038, 822.192)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_558" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4232.725, -191.688)
+rotation = 3.308
+scale = Vector2(0.668, 0.668)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_567" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3809.977, 721.76)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_576" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(5277.438, 665.593)
+rotation = -0.152
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("21_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_587" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9851.338, -3304.624)
+rotation = 0.177
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_606" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8105.332, -2532.262)
+rotation = -1.075
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_612" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(537.92, 866.542)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_633" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(585.027, 750.176)
+rotation = 0.092
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("19_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_697" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9414.197, -1065.456)
+rotation = 0.515
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_698" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9414.24, -822.34)
+rotation = 0.515
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_718" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8445.25, -2128.294)
+rotation = -0.391
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_751" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9434.732, -1609.542)
+rotation = 0.515
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_753" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4399.039, -31.414)
+rotation = -0.009
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_777" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8071.332, -2416.262)
+rotation = -2.652
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_788" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10631.73, -3185.016)
+rotation = 0.177
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_793" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3893.738, -132.931)
+rotation = 2.556
+scale = Vector2(0.668, 0.668)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_812" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4349.955, -34.325)
+rotation = 0.073
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_834" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3924.053, 8.744)
+rotation = -0.956
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_858" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10959.805, -3115.861)
+rotation = 0.234
+scale = Vector2(0.744, 0.744)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_8" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2013.854, 139.596)
+rotation = 2.871
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_38" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4008.15, 57.209)
+rotation = 5.662
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_60" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2725.407, 10.368)
+rotation = 3.146
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_66" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4193.314, -213.501)
+rotation = 3.054
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_189" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2650.941, 14.918)
+rotation = 3.103
+scale = Vector2(1.174, 1.174)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_283" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2161.804, 107.092)
+rotation = 2.904
+scale = Vector2(1.224, 1.224)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_320" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(1938.675, 162.136)
+rotation = 2.769
+scale = Vector2(1.168, 1.168)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_334" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2400.455, 56.448)
+rotation = 2.969
+scale = Vector2(1.224, 1.224)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_335" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2320.0, 70.14)
+rotation = 2.969
+scale = Vector2(1.224, 1.224)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_336" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2241.258, 89.685)
+rotation = 2.904
+scale = Vector2(1.224, 1.224)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_337" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2083.912, 121.49)
+rotation = 2.904
+scale = Vector2(1.192, 1.192)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_338" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(2567.917, 18.626)
+rotation = 3.044
+scale = Vector2(1.224, 1.224)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_497" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(3918.826, -166.469)
+rotation = 2.871
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_501" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(4216.953, 8.116)
+rotation = 6.433
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_19" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8817.264, -3401.233)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_37" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9185.991, -3886.824)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_65" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8682.291, -3534.336)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_96" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10152.238, -3656.472)
+rotation = -0.524
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_114" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9132.468, -3886.761)
+rotation = -2.115
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_115" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10943.615, -3403.359)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_154" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10109.793, -3259.655)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("38_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_203" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8828.258, -3429.288)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_222" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10211.99, -3510.49)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_296" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10895.154, -3124.828)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("38_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_324" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9241.774, -3841.241)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_352" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8779.436, -3496.609)
+rotation = 1.441
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_393" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10888.018, -3395.277)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_395" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10982.887, -3399.427)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_399" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8702.352, -3351.358)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_400" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8672.887, -3380.921)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_401" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8761.666, -3393.15)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_403" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8856.535, -3397.301)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_404" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8724.354, -3504.851)
+rotation = 0.516
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_405" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(8735.371, -3526.945)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_425" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9281.61, -3855.756)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_441" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10954.609, -3431.415)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_446" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10062.848, -3541.495)
+rotation = -2.115
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_450" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10172.154, -3495.975)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_452" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10116.371, -3541.558)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("36_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_454" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10172.91, -3611.135)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_455" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10209.496, -3596.332)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_456" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10074.209, -3650.096)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_466" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10828.703, -3353.485)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_470" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9357.639, -3056.024)
+rotation = -1.163
+scale = Vector2(1.172, 1.172)
+texture = ExtResource("36_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_486" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10808.643, -3536.463)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_487" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10799.238, -3383.047)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_488" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10905.787, -3498.736)
+rotation = 1.441
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_489" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10850.705, -3506.977)
+rotation = 0.516
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_490" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(10861.723, -3529.071)
+rotation = -0.285
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_507" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9221.858, -4001.738)
+rotation = -0.524
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_605" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9279.116, -3941.598)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("32_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_672" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9178.911, -3711.103)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_686" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9143.829, -3995.363)
+rotation = -2.011
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_821" type="Sprite2D" parent="DecorationsFront"]
+z_index = 20
+position = Vector2(9242.53, -3956.402)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("35_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_21" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(10894.994, -3222.942)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_160" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(9105.567, -3896.008)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_161" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(3964.625, -187.495)
+rotation = 3.201
+scale = Vector2(0.894, 0.894)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_402" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(8768.643, -3222.815)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_451" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(10035.947, -3550.741)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_516" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(4148.13, -224.128)
+rotation = 2.733
+scale = Vector2(0.894, 0.894)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_807" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(8413.494, -1949.955)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_23" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(8447.34, -1667.987)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_226" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(4161.019, -54.675)
+rotation = -1.789
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_453" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(10109.291, -3363.837)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("34_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_52" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(5577.881, 461.862)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_165" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(10191.342, -3634.973)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_306" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(6135.854, -211.954)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_316" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2591.842, -208.649)
+rotation = 3.248
+scale = Vector2(1.141, 1.141)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_326" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(5296.393, 542.985)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_339" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2750.621, -202.796)
+rotation = 3.248
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_340" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2387.991, -203.653)
+rotation = 3.118
+scale = Vector2(1.186, 1.186)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_353" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(9260.962, -3980.24)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_365" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(4806.279, 553.647)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_384" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(5321.377, 601.575)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_394" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(5342.965, 524.376)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_434" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(9129.718, -4020.782)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_457" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(10060.098, -3675.516)
+rotation = 0.0
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("26_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_586" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(5321.652, 565.653)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_618" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(8322.246, -1710.107)
+rotation = -0.001
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_102" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(1972.312, -62.555)
+rotation = 2.909
+scale = Vector2(0.877, 0.877)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_123" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2219.528, -169.271)
+rotation = 3.072
+scale = Vector2(1.214, 1.214)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_268" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(1881.59, -14.474)
+rotation = 2.883
+scale = Vector2(0.787, 0.787)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_341" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2306.542, -194.518)
+rotation = 3.059
+scale = Vector2(1.214, 1.214)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_342" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2127.944, -138.172)
+rotation = 3.019
+scale = Vector2(1.098, 1.098)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_343" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2045.207, -103.214)
+rotation = 2.959
+scale = Vector2(1.015, 1.015)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_344" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(2812.668, -89.823)
+rotation = 4.476
+scale = Vector2(1.141, 1.141)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_745" type="Sprite2D" parent="DecorationsFront"]
+z_index = 21
+position = Vector2(1626.813, 173.129)
+rotation = 1.206
+scale = Vector2(0.787, 0.787)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_113" type="Sprite2D" parent="DecorationsFront"]
+z_index = 22
+position = Vector2(4020.534, -24.517)
+rotation = 1.379
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_743" type="Sprite2D" parent="DecorationsFront"]
+z_index = 22
+position = Vector2(8066.064, -2592.807)
+rotation = 0.076
+scale = Vector2(1.348, 1.348)
+texture = ExtResource("26_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_809" type="Sprite2D" parent="DecorationsFront"]
+z_index = 22
+position = Vector2(2198.837, -1899.793)
+rotation = 0.439
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_99" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(5642.045, -1484.077)
+rotation = 5.7
+scale = Vector2(1.028, 1.028)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_218" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(9190.783, -799.471)
+rotation = 0.008
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("22_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_517" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(10123.889, -3269.33)
+rotation = 0.177
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_690" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(2045.087, -1709.811)
+rotation = 5.417
+scale = Vector2(1.028, 1.028)
+texture = ExtResource("30_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_254" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(2788.734, -1853.271)
+rotation = -0.165
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_415" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(4865.548, -1214.533)
+rotation = -0.416
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_294" type="Sprite2D" parent="DecorationsFront"]
+z_index = 23
+position = Vector2(8753.959, -3124.926)
+rotation = -0.229
+scale = Vector2(0.814, 0.814)
+texture = ExtResource("23_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_459" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5669.21, -1764.483)
+rotation = 1.041
+scale = Vector2(1.229, 1.229)
+texture = ExtResource("33_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_748" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2025.023, -1973.392)
+rotation = 0.526
+scale = Vector2(1.229, 1.229)
+texture = ExtResource("33_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_90" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2279.082, -1878.304)
+rotation = 0.073
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_92" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(9180.804, -3656.669)
+rotation = -0.023
+scale = Vector2(0.865, 0.865)
+texture = ExtResource("23_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_125" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5554.294, -1844.033)
+rotation = 1.07
+scale = Vector2(0.422, 0.422)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_251" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(1885.843, -1986.152)
+rotation = 0.556
+scale = Vector2(0.422, 0.422)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_282" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5576.705, -1810.182)
+rotation = 0.947
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_596" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5549.916, -1884.287)
+rotation = 1.186
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_735" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5595.99, -1781.449)
+rotation = 0.791
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_761" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(1922.002, -1967.696)
+rotation = 0.433
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_786" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(1952.924, -1952.16)
+rotation = 0.277
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_850" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(1862.235, -2019.049)
+rotation = 0.672
+scale = Vector2(0.346, 0.346)
+texture = ExtResource("24_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_180" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5388.345, -1291.508)
+rotation = 0.844
+scale = Vector2(0.894, 0.894)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_312" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5027.525, -1277.126)
+rotation = -0.294
+scale = Vector2(0.908, 0.908)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_325" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2377.812, -1743.743)
+rotation = -0.326
+scale = Vector2(0.824, 0.824)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_350" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2474.228, -1792.822)
+rotation = -0.393
+scale = Vector2(0.908, 0.908)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_503" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(4962.554, -1256.94)
+rotation = -0.393
+scale = Vector2(0.908, 0.908)
+texture = ExtResource("20_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_545" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(4899.656, -1260.55)
+rotation = -0.871
+scale = Vector2(0.894, 0.894)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_591" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2328.929, -1723.9)
+rotation = -0.248
+scale = Vector2(0.777, 0.777)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_625" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2240.657, -1885.465)
+rotation = 0.278
+scale = Vector2(0.743, 0.743)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_675" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2533.175, -1814.213)
+rotation = -0.294
+scale = Vector2(0.908, 0.908)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_685" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2624.889, -1794.855)
+rotation = -1.513
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_826" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2421.377, -1767.557)
+rotation = -0.474
+scale = Vector2(0.874, 0.874)
+texture = ExtResource("20_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_830" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(5084.011, -1332.709)
+rotation = -3.952
+scale = Vector2(0.799, 0.799)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_836" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2395.666, -1792.818)
+rotation = -0.871
+scale = Vector2(0.894, 0.894)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_861" type="Sprite2D" parent="DecorationsFront"]
+z_index = 24
+position = Vector2(2373.693, -1828.83)
+rotation = -0.166
+scale = Vector2(0.894, 0.894)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_551" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(2270.312, -1712.16)
+rotation = 0.113
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_609" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(4792.466, -1153.603)
+rotation = 1.178
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_805" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5174.059, -1363.009)
+rotation = 2.617
+scale = Vector2(0.758, 0.758)
+texture = ExtResource("28_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_827" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(2521.602, -1850.71)
+rotation = -0.268
+scale = Vector2(0.758, 0.758)
+texture = ExtResource("28_res")
+flip_h = false
+flip_v = false
+
+[node name="Sprite_93" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(2016.927, -1688.135)
+rotation = 2.101
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_117" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(1963.166, -1622.839)
+rotation = 2.269
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_167" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5608.951, -1471.135)
+rotation = 2.384
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_261" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5556.78, -1437.141)
+rotation = 2.535
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_309" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(2028.117, -1712.189)
+rotation = 1.982
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_473" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5585.294, -1451.074)
+rotation = 2.616
+scale = Vector2(0.358, 0.358)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_628" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(1976.335, -1640.918)
+rotation = 2.252
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_645" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(1951.887, -1612.887)
+rotation = 2.363
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_710" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5631.322, -1533.666)
+rotation = 2.646
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_729" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5626.417, -1491.104)
+rotation = 2.265
+scale = Vector2(0.245, 0.245)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_804" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(1999.818, -1662.263)
+rotation = 2.333
+scale = Vector2(0.358, 0.358)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false
+
+[node name="Sprite_841" type="Sprite2D" parent="DecorationsFront"]
+z_index = 25
+position = Vector2(5644.933, -1540.069)
+rotation = 2.552
+scale = Vector2(0.304, 0.304)
+texture = ExtResource("24_res")
+flip_h = true
+flip_v = false

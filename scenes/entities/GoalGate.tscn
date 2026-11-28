@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/goal_gate.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/GoalLight.png" id="2_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/GoalBurst.png" id="3_burst"]
+
+[sub_resource type="CircleShape2D" id="Circle_goal"]
+radius = 95.0
+
+[node name="GoalGate" type="Area2D"]
+z_index = 7
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_script")
+
+[node name="BurstSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_burst")
+
+[node name="LightSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_light")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_goal")

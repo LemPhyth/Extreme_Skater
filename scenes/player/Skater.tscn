@@ -1,0 +1,513 @@
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/skater.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/Board.png" id="2_board"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/wheel.png" id="3_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/wheelFast.png" id="4_wheelfast"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/torso.png" id="5_torso"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/head.png" id="6_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/ArmsShoulderLeft.png" id="7_arm_u"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/ArmsHandsLeft.png" id="8_arm_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/UpperLegLeft.png" id="9_leg_u"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/LowerLegLeft.png" id="10_leg_l"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/footLeft.png" id="11_foot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rider/180Front_Frame1.png" id="12_spin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/onfire_Quarter.png" id="13_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/onfire_Frame1.png" id="14_flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/puff_f1.png" id="15_puff"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/onfire_Particle.png" id="16_firep"]
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_board"]
+friction = 0.0
+bounce = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_wheel"]
+friction = 1.0
+bounce = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_limb"]
+friction = 0.5
+bounce = 0.0
+
+[sub_resource type="CircleShape2D" id="Shape_wheel"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="Shape_lower_leg"]
+size = Vector2(5.4, 16.21)
+
+[sub_resource type="RectangleShape2D" id="Shape_upper_leg"]
+size = Vector2(5.4, 12.89)
+
+[sub_resource type="RectangleShape2D" id="Shape_torso"]
+size = Vector2(10.8, 18.0)
+
+[sub_resource type="CircleShape2D" id="Shape_head"]
+radius = 7.2
+
+[sub_resource type="RectangleShape2D" id="Shape_upper_arm"]
+size = Vector2(3.6, 10.12)
+
+[sub_resource type="RectangleShape2D" id="Shape_lower_arm"]
+size = Vector2(3.6, 13.51)
+
+[node name="Skater" type="Node2D"]
+z_index = 10
+script = ExtResource("1_script")
+
+[node name="BoardBody" type="RigidBody2D" parent="."]
+position = Vector2(0, -18)
+collision_layer = 4
+collision_mask = 17
+mass = 14.742
+physics_material_override = SubResource("PhysMat_board")
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 6
+angular_damp_mode = 1
+angular_damp = 55.0
+
+[node name="BoardCollider" type="CollisionPolygon2D" parent="BoardBody"]
+polygon = PackedVector2Array(-29.25, 20.7, -23.4, 25.2, 23.4, 25.2, 29.25, 20.7, 29.25, 18.45, -29.25, 18.45)
+
+[node name="BoardSprite" type="Sprite2D" parent="BoardBody"]
+z_index = 3
+position = Vector2(0, 25)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("2_board")
+
+[node name="TorsoAnchorLeft" type="Marker2D" parent="BoardBody"]
+position = Vector2(-45, -18)
+
+[node name="TorsoAnchorRight" type="Marker2D" parent="BoardBody"]
+position = Vector2(45, -18)
+
+[node name="FootAnchorLeft" type="Marker2D" parent="BoardBody"]
+position = Vector2(-11.25, 18)
+
+[node name="FootAnchorRight" type="Marker2D" parent="BoardBody"]
+position = Vector2(11.25, 18)
+
+[node name="GrabNoseAnchor" type="Marker2D" parent="BoardBody"]
+position = Vector2(22, 18)
+
+[node name="GrabTailAnchor" type="Marker2D" parent="BoardBody"]
+position = Vector2(-22, 18)
+
+[node name="DustParticles" type="CPUParticles2D" parent="BoardBody"]
+position = Vector2(0, 28)
+emitting = false
+amount = 10
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.85
+texture = ExtResource("15_puff")
+direction = Vector2(-1, -0.5)
+spread = 45.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 60.0
+initial_velocity_max = 180.0
+scale_amount_min = 0.25
+scale_amount_max = 0.55
+
+[node name="SparkParticles" type="CPUParticles2D" parent="BoardBody"]
+position = Vector2(0, 28)
+emitting = false
+amount = 14
+lifetime = 0.3
+direction = Vector2(-1, -0.6)
+spread = 35.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 120.0
+initial_velocity_max = 260.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(1, 0.85, 0.25, 1)
+
+[node name="WheelBack" type="RigidBody2D" parent="."]
+position = Vector2(-30, 7)
+collision_layer = 4
+collision_mask = 19
+mass = 10.4552
+physics_material_override = SubResource("PhysMat_wheel")
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WheelBack"]
+shape = SubResource("Shape_wheel")
+
+[node name="WheelSprite" type="Sprite2D" parent="WheelBack"]
+z_index = 6
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wheel")
+
+[node name="WheelFastSprite" type="Sprite2D" parent="WheelBack"]
+visible = false
+z_index = 6
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("4_wheelfast")
+
+[node name="WheelFront" type="RigidBody2D" parent="."]
+position = Vector2(30, 7)
+collision_layer = 4
+collision_mask = 19
+mass = 10.4552
+physics_material_override = SubResource("PhysMat_wheel")
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WheelFront"]
+shape = SubResource("Shape_wheel")
+
+[node name="WheelSprite" type="Sprite2D" parent="WheelFront"]
+z_index = 6
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_wheel")
+
+[node name="WheelFastSprite" type="Sprite2D" parent="WheelFront"]
+visible = false
+z_index = 6
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("4_wheelfast")
+
+[node name="LowerLeftLeg" type="RigidBody2D" parent="."]
+position = Vector2(-9.338, -7.875)
+rotation = 0.2382
+collision_layer = 32
+collision_mask = 17
+mass = 1.2
+inertia = 65.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 2
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLeftLeg"]
+shape = SubResource("Shape_lower_leg")
+
+[node name="Sprite2D" type="Sprite2D" parent="LowerLeftLeg"]
+z_index = 3
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("10_leg_l")
+
+[node name="UpperLeftLeg" type="RigidBody2D" parent="."]
+position = Vector2(-4.275, -21.375)
+rotation = 0.5105
+collision_layer = 32
+collision_mask = 17
+mass = 1.6
+inertia = 80.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperLeftLeg"]
+shape = SubResource("Shape_upper_leg")
+
+[node name="Sprite2D" type="Sprite2D" parent="UpperLeftLeg"]
+z_index = 5
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("9_leg_u")
+
+[node name="LowerRightLeg" type="RigidBody2D" parent="."]
+position = Vector2(9.338, -7.875)
+rotation = -0.2382
+collision_layer = 32
+collision_mask = 17
+mass = 1.2
+inertia = 65.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 2
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerRightLeg"]
+shape = SubResource("Shape_lower_leg")
+
+[node name="Sprite2D" type="Sprite2D" parent="LowerRightLeg"]
+z_index = 3
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("10_leg_l")
+flip_h = true
+
+[node name="UpperRightLeg" type="RigidBody2D" parent="."]
+position = Vector2(4.275, -21.375)
+rotation = -0.5105
+collision_layer = 32
+collision_mask = 17
+mass = 1.6
+inertia = 80.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperRightLeg"]
+shape = SubResource("Shape_upper_leg")
+
+[node name="Sprite2D" type="Sprite2D" parent="UpperRightLeg"]
+z_index = 5
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("9_leg_u")
+flip_h = true
+
+[node name="TorsoBody" type="RigidBody2D" parent="."]
+position = Vector2(0, -36)
+collision_layer = 36
+collision_mask = 17
+mass = 15.552
+physics_material_override = SubResource("PhysMat_limb")
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 6
+angular_damp_mode = 1
+angular_damp = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TorsoBody"]
+shape = SubResource("Shape_torso")
+
+[node name="TorsoSprite" type="Sprite2D" parent="TorsoBody"]
+z_index = 7
+position = Vector2(0, -2.3)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("5_torso")
+
+[node name="SpinSprite" type="Sprite2D" parent="TorsoBody"]
+visible = false
+z_index = 11
+position = Vector2(0, -6)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("12_spin")
+
+[node name="ShieldAura" type="Node2D" parent="TorsoBody"]
+visible = false
+z_index = 12
+position = Vector2(0, -2)
+
+[node name="ShieldRing" type="Sprite2D" parent="TorsoBody/ShieldAura"]
+modulate = Color(0.55, 0.95, 1, 0.72)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("13_shield")
+
+[node name="ShieldFlame" type="Sprite2D" parent="TorsoBody/ShieldAura"]
+position = Vector2(-22, 4)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("14_flame")
+
+[node name="FeverParticles" type="CPUParticles2D" parent="TorsoBody"]
+emitting = false
+amount = 18
+lifetime = 0.5
+texture = ExtResource("16_firep")
+emission_shape = 1
+emission_sphere_radius = 22.0
+direction = Vector2(-1, -0.2)
+spread = 30.0
+gravity = Vector2(0, -80)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+scale_amount_min = 0.3
+scale_amount_max = 0.55
+
+[node name="HeadBody" type="RigidBody2D" parent="."]
+position = Vector2(0, -52.65)
+collision_layer = 32
+collision_mask = 17
+mass = 1.3
+inertia = 75.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadBody"]
+shape = SubResource("Shape_head")
+
+[node name="HeadSprite" type="Sprite2D" parent="HeadBody"]
+z_index = 10
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("6_head")
+
+[node name="UpperLeftArm" type="RigidBody2D" parent="."]
+position = Vector2(-10.519, -42.525)
+rotation = 0.8404
+collision_layer = 32
+collision_mask = 17
+mass = 1.25
+inertia = 55.0
+physics_material_override = SubResource("PhysMat_limb")
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperLeftArm"]
+shape = SubResource("Shape_upper_arm")
+
+[node name="Sprite2D" type="Sprite2D" parent="UpperLeftArm"]
+z_index = 1
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("7_arm_u")
+
+[node name="LowerLeftArm" type="RigidBody2D" parent="."]
+position = Vector2(-16.999, -32.962)
+rotation = 0.413
+collision_layer = 32
+collision_mask = 17
+mass = 1.15
+inertia = 55.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLeftArm"]
+shape = SubResource("Shape_lower_arm")
+
+[node name="Sprite2D" type="Sprite2D" parent="LowerLeftArm"]
+z_index = 2
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("8_arm_l")
+
+[node name="UpperRightArm" type="RigidBody2D" parent="."]
+position = Vector2(10.519, -42.525)
+rotation = -0.8404
+collision_layer = 32
+collision_mask = 17
+mass = 1.25
+inertia = 55.0
+physics_material_override = SubResource("PhysMat_limb")
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperRightArm"]
+shape = SubResource("Shape_upper_arm")
+
+[node name="Sprite2D" type="Sprite2D" parent="UpperRightArm"]
+z_index = 8
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("7_arm_u")
+flip_h = true
+
+[node name="LowerRightArm" type="RigidBody2D" parent="."]
+position = Vector2(16.999, -32.962)
+rotation = -0.413
+collision_layer = 32
+collision_mask = 17
+mass = 1.15
+inertia = 55.0
+physics_material_override = SubResource("PhysMat_limb")
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerRightArm"]
+shape = SubResource("Shape_lower_arm")
+
+[node name="Sprite2D" type="Sprite2D" parent="LowerRightArm"]
+z_index = 9
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("8_arm_l")
+flip_h = true
+
+[node name="FootLeftSprite" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(-11.25, 0)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("11_foot")
+
+[node name="FootRightSprite" type="Sprite2D" parent="."]
+z_index = 4
+position = Vector2(11.25, 0)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("11_foot")
+flip_h = true
+
+[node name="Joints" type="Node2D" parent="."]
+
+[node name="WheelBackJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(-30, 7)
+node_a = NodePath("../../BoardBody")
+node_b = NodePath("../../WheelBack")
+disable_collision = true
+
+[node name="WheelFrontJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(30, 7)
+node_a = NodePath("../../BoardBody")
+node_b = NodePath("../../WheelFront")
+disable_collision = true
+
+[node name="FootJointLeft" type="PinJoint2D" parent="Joints"]
+position = Vector2(-11.25, 0)
+node_a = NodePath("../../BoardBody")
+node_b = NodePath("../../LowerLeftLeg")
+disable_collision = true
+
+[node name="FootJointRight" type="PinJoint2D" parent="Joints"]
+position = Vector2(11.25, 0)
+node_a = NodePath("../../BoardBody")
+node_b = NodePath("../../LowerRightLeg")
+disable_collision = true
+
+[node name="LeftKneeJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(-7.425, -15.75)
+node_a = NodePath("../../LowerLeftLeg")
+node_b = NodePath("../../UpperLeftLeg")
+disable_collision = true
+
+[node name="RightKneeJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(7.425, -15.75)
+node_a = NodePath("../../LowerRightLeg")
+node_b = NodePath("../../UpperRightLeg")
+disable_collision = true
+
+[node name="LeftHipJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(-1.125, -27)
+node_a = NodePath("../../TorsoBody")
+node_b = NodePath("../../UpperLeftLeg")
+disable_collision = true
+
+[node name="RightHipJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(1.125, -27)
+node_a = NodePath("../../TorsoBody")
+node_b = NodePath("../../UpperRightLeg")
+disable_collision = true
+
+[node name="HeadJoint" type="GrooveJoint2D" parent="Joints"]
+position = Vector2(0, -55.8)
+node_a = NodePath("../../TorsoBody")
+node_b = NodePath("../../HeadBody")
+disable_collision = true
+length = 5.0
+initial_offset = 3.15
+
+[node name="LeftShoulderJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(-6.75, -45.9)
+node_a = NodePath("../../TorsoBody")
+node_b = NodePath("../../UpperLeftArm")
+disable_collision = true
+
+[node name="RightShoulderJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(6.75, -45.9)
+node_a = NodePath("../../TorsoBody")
+node_b = NodePath("../../UpperRightArm")
+disable_collision = true
+
+[node name="LeftElbowJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(-14.287, -39.15)
+node_a = NodePath("../../UpperLeftArm")
+node_b = NodePath("../../LowerLeftArm")
+disable_collision = true
+
+[node name="RightElbowJoint" type="PinJoint2D" parent="Joints"]
+position = Vector2(14.287, -39.15)
+node_a = NodePath("../../UpperRightArm")
+node_b = NodePath("../../LowerRightArm")
+disable_collision = true

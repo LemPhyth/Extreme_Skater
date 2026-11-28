@@ -1,0 +1,52 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/background.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/closer.png" id="2_closer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/LowerTile.png" id="3_lower"]
+
+[node name="ParallaxTheme1" type="Node2D"]
+z_index = -500
+
+[node name="SkyCanvas" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="SkyColor" type="ColorRect" parent="SkyCanvas"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.776471, 0.933333, 1, 1)
+
+[node name="FarMountains" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.06, 0.04)
+repeat_size = Vector2(1440, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="FarMountains"]
+position = Vector2(0, -140)
+scale = Vector2(3, 3)
+texture = ExtResource("1_bg")
+centered = false
+
+[node name="LowerFill" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.22, 0.14)
+repeat_size = Vector2(1056, 818)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="LowerFill"]
+position = Vector2(0, 520)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_lower")
+centered = false
+
+[node name="ForestTrees" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.22, 0.14)
+repeat_size = Vector2(1056, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="ForestTrees"]
+position = Vector2(0, -210)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_closer")
+centered = false

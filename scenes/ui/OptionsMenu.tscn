@@ -1,0 +1,328 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/options_menu.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/MenuBackground-x2.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/VerticalPole.png" id="4_pole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Volture.png" id="5_vulture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Button.png" id="6_signbtn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/WideButtonText_Music.png" id="7_music"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/WideButtonText_Sound.png" id="8_sound"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/WideButtonText_On.png" id="9_on"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/WideButtonText_OffDisable.png" id="10_offdis"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/BackButton.png" id="11_back"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/MainMenu_Miniclip-x2.png" id="12_miniclip"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/Cocos2D_Logo-x2.png" id="13_cocos"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/Box2D_Logo-x2.png" id="14_box2d"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="15_woodcard"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeftSignpost" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PostPole" type="TextureRect" parent="LeftSignpost"]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 240.0
+offset_right = 284.0
+offset_bottom = 724.0
+mouse_filter = 2
+texture = ExtResource("4_pole")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MusicSign" type="TextureButton" parent="LeftSignpost"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 204.0
+offset_right = 424.0
+offset_bottom = 370.0
+pivot_offset = Vector2(169, 83)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_signbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MusicTitle" type="TextureRect" parent="LeftSignpost/MusicSign"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 24.0
+offset_right = 264.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("7_music")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MusicOn" type="TextureRect" parent="LeftSignpost/MusicSign"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 86.0
+offset_right = 150.0
+offset_bottom = 136.0
+mouse_filter = 2
+texture = ExtResource("9_on")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MusicOff" type="TextureRect" parent="LeftSignpost/MusicSign"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 86.0
+offset_right = 294.0
+offset_bottom = 136.0
+mouse_filter = 2
+texture = ExtResource("10_offdis")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VultureArt" type="Control" parent="LeftSignpost"]
+layout_mode = 0
+offset_left = -22.0
+offset_top = 4.0
+offset_right = 532.0
+offset_bottom = 238.0
+pivot_offset = Vector2(277, 195)
+mouse_filter = 2
+
+[node name="LeftHalf" type="TextureRect" parent="LeftSignpost/VultureArt"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("5_vulture")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RightHalf" type="TextureRect" parent="LeftSignpost/VultureArt"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("5_vulture")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="SoundSign" type="TextureButton" parent="LeftSignpost"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 384.0
+offset_right = 424.0
+offset_bottom = 550.0
+pivot_offset = Vector2(169, 83)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_signbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SoundTitle" type="TextureRect" parent="LeftSignpost/SoundSign"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 24.0
+offset_right = 276.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("8_sound")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SoundOn" type="TextureRect" parent="LeftSignpost/SoundSign"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 86.0
+offset_right = 150.0
+offset_bottom = 136.0
+mouse_filter = 2
+texture = ExtResource("9_on")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SoundOff" type="TextureRect" parent="LeftSignpost/SoundSign"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 86.0
+offset_right = 294.0
+offset_bottom = 136.0
+mouse_filter = 2
+texture = ExtResource("10_offdis")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BackButton" type="TextureButton" parent="LeftSignpost"]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 594.0
+offset_right = 396.0
+offset_bottom = 696.0
+pivot_offset = Vector2(141, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_back")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ControlsCard" parent="." instance=ExtResource("15_woodcard")]
+layout_mode = 0
+offset_left = 544.0
+offset_top = 20.0
+offset_right = 1236.0
+offset_bottom = 296.0
+
+[node name="VBox" type="VBoxContainer" parent="ControlsCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 22.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="ControlsCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_font_sizes/font_size = 26
+text = "PC CONTROLS & PORT SETTINGS"
+horizontal_alignment = 1
+
+[node name="ControlsText" type="Label" parent="ControlsCard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "A / D: Lean & Flip    ·    S: Crouch / Manual    ·    SPACE / W: Jump
+J: Grab (Indy / Superman / Dive)    ·    K: 180 Spin / Slide    ·    L: Shove / Heli
+R: Instant Retry    ·    ESC: Pause Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PortButtonsRow" type="HBoxContainer" parent="ControlsCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="UnlockBtn" type="Button" parent="ControlsCard/VBox/PortButtonsRow"]
+custom_minimum_size = Vector2(288, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "UNLOCK ALL 78 LEVELS: OFF"
+
+[node name="BonusCoinsBtn" type="Button" parent="ControlsCard/VBox/PortButtonsRow"]
+custom_minimum_size = Vector2(288, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "+1000 COINS (NOW: 0)"
+
+[node name="CreditsViewport" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 544.0
+offset_top = 314.0
+offset_right = 1236.0
+offset_bottom = 704.0
+mouse_filter = 2
+
+[node name="CreditsTrack" type="VBoxContainer" parent="CreditsViewport"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 18.0
+offset_right = 676.0
+offset_bottom = 520.0
+theme_override_constants/separation = 14
+
+[node name="AllRights" type="Label" parent="CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
+theme_override_font_sizes/font_size = 28
+text = "ALL RIGHTS RESERVED"
+horizontal_alignment = 1
+
+[node name="MiniclipLogo" type="TextureRect" parent="CreditsViewport/CreditsTrack"]
+custom_minimum_size = Vector2(260, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("12_miniclip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DesignHeader" type="Label" parent="CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
+theme_override_font_sizes/font_size = 24
+text = "GAME DESIGN"
+horizontal_alignment = 1
+
+[node name="DesignNames" type="Label" parent="CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "MIGUEL BARREIRO  ·  MINICLIP PORTUGAL"
+horizontal_alignment = 1
+
+[node name="TechHeader" type="Label" parent="CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "ORIGINAL ENGINE TECH"
+horizontal_alignment = 1
+
+[node name="LogosRow" type="HBoxContainer" parent="CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="CocosLogo" type="TextureRect" parent="CreditsViewport/CreditsTrack/LogosRow"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+texture = ExtResource("13_cocos")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Box2dLogo" type="TextureRect" parent="CreditsViewport/CreditsTrack/LogosRow"]
+custom_minimum_size = Vector2(165, 50)
+layout_mode = 2
+texture = ExtResource("14_box2d")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PortHeader" type="Label" parent="CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "GODOT 4.6 PRESERVATION PORT"
+horizontal_alignment = 1

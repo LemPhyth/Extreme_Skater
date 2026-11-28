@@ -1,0 +1,425 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/MenuBackground-x2.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/EnergyBall50Percent.png" id="4_energy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/LightRays50Percent.png" id="5_rays"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/UpperSmoke50Percent.png" id="6_usmoke"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/LowerSmokeBackground50Percent.png" id="7_lsmokebg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/DebrisBackground50Percent.png" id="8_debrisbg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/RiderMainMenu.png" id="9_rider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/LowerSmokeForeground50Percent.png" id="10_lsmokefg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/DebrisUpperForeground.png" id="11_debrisufg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/DebrisLowerForeground.png" id="12_debrislfg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Ground50Percent.png" id="13_ground"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/VerticalPole.png" id="14_pole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Logo.png" id="15_logo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/AchievementsImpactLight.png" id="16_spark"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/PlayButton.png" id="17_play"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/StoreButton.png" id="18_store"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/OptionsButton.png" id="19_options"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Trunk.png" id="20_trunk"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/IntroButton.png" id="21_intro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/ScoresButton.png" id="22_scores"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/GetFreeCoins.png" id="23_freecoins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_totalMoneyFrame.png" id="24_coinframe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="25_woodcard"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeftDiorama" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UpperSmoke" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 592.0
+offset_bottom = 268.0
+mouse_filter = 2
+texture = ExtResource("6_usmoke")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnergyBall" type="TextureRect" parent="LeftDiorama"]
+material = SubResource("Mat_add")
+layout_mode = 0
+offset_left = 86.0
+offset_top = 34.0
+offset_right = 680.0
+offset_bottom = 618.0
+pivot_offset = Vector2(297, 292)
+mouse_filter = 2
+texture = ExtResource("4_energy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LightRays" type="TextureRect" parent="LeftDiorama"]
+material = SubResource("Mat_add")
+layout_mode = 0
+offset_left = 36.0
+offset_top = 12.0
+offset_right = 830.0
+offset_bottom = 552.0
+pivot_offset = Vector2(397, 270)
+mouse_filter = 2
+texture = ExtResource("5_rays")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LowerSmokeBg" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = -36.0
+offset_top = 398.0
+offset_right = 696.0
+offset_bottom = 670.0
+mouse_filter = 2
+texture = ExtResource("7_lsmokebg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DebrisBg" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 110.0
+offset_right = 566.0
+offset_bottom = 458.0
+mouse_filter = 2
+texture = ExtResource("8_debrisbg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RiderArt" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 124.0
+offset_right = 678.0
+offset_bottom = 622.0
+pivot_offset = Vector2(282, 249)
+mouse_filter = 2
+texture = ExtResource("9_rider")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LowerSmokeFg" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = -34.0
+offset_top = 358.0
+offset_right = 716.0
+offset_bottom = 738.0
+mouse_filter = 2
+texture = ExtResource("10_lsmokefg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DebrisUpperFg" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 12.0
+offset_right = 548.0
+offset_bottom = 268.0
+mouse_filter = 2
+texture = ExtResource("11_debrisufg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DebrisLowerFg" type="TextureRect" parent="LeftDiorama"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 308.0
+offset_right = 616.0
+offset_bottom = 640.0
+mouse_filter = 2
+texture = ExtResource("12_debrislfg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GroundArt" type="TextureRect" parent="LeftDiorama"]
+visible = false
+layout_mode = 0
+offset_left = -8.0
+offset_top = 620.0
+offset_right = 786.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("13_ground")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RightSignpost" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RightPole" type="TextureRect" parent="RightSignpost"]
+layout_mode = 0
+offset_left = 942.0
+offset_top = 240.0
+offset_right = 1004.0
+offset_bottom = 626.0
+mouse_filter = 2
+texture = ExtResource("14_pole")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LogoArt" type="TextureRect" parent="RightSignpost"]
+layout_mode = 0
+offset_left = 726.0
+offset_top = 6.0
+offset_right = 1220.0
+offset_bottom = 268.0
+pivot_offset = Vector2(247, 131)
+mouse_filter = 2
+texture = ExtResource("15_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LogoSpark" type="TextureRect" parent="RightSignpost/LogoArt"]
+material = SubResource("Mat_add")
+layout_mode = 0
+offset_left = 54.0
+offset_top = 48.0
+offset_right = 158.0
+offset_bottom = 152.0
+pivot_offset = Vector2(52, 52)
+mouse_filter = 2
+texture = ExtResource("16_spark")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayButton" type="TextureButton" parent="RightSignpost"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 240.0
+offset_right = 1196.0
+offset_bottom = 354.0
+pivot_offset = Vector2(222, 57)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("17_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="StoreButton" type="TextureButton" parent="RightSignpost"]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 358.0
+offset_right = 1144.0
+offset_bottom = 458.0
+pivot_offset = Vector2(170, 50)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_store")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="OptionsButton" type="TextureButton" parent="RightSignpost"]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 464.0
+offset_right = 1144.0
+offset_bottom = 564.0
+pivot_offset = Vector2(170, 50)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("19_options")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BottomTrunk" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TrunkArt" type="TextureRect" parent="BottomTrunk"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 528.0
+offset_right = 1148.0
+offset_bottom = 736.0
+mouse_filter = 2
+texture = ExtResource("20_trunk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IntroButton" type="TextureButton" parent="BottomTrunk"]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 560.0
+offset_right = 392.0
+offset_bottom = 677.0
+pivot_offset = Vector2(83, 58)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("21_intro")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HeroStatusLabel" type="Label" parent="BottomTrunk"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 602.0
+offset_right = 868.0
+offset_bottom = 678.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.09, 0.02, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 24
+text = "RIDER: RIDER  |  BOARD: STARTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ScoresButton" type="TextureButton" parent="BottomTrunk"]
+layout_mode = 0
+offset_left = 886.0
+offset_top = 600.0
+offset_right = 1072.0
+offset_bottom = 676.0
+pivot_offset = Vector2(93, 38)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("22_scores")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FreeCoinsButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 4.0
+offset_right = 294.0
+offset_bottom = 144.0
+pivot_offset = Vector2(120, 70)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("23_freecoins")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CoinsBadge" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 148.0
+offset_right = 278.0
+offset_bottom = 196.0
+mouse_filter = 2
+texture = ExtResource("24_coinframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CoinsLabel" type="Label" parent="CoinsBadge"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 4.0
+offset_right = 198.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.96, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "0"
+vertical_alignment = 1
+
+[node name="FreeCoinsToast" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 54.0
+offset_top = 198.0
+offset_right = 310.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(1, 0.94, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "+500 COINS!"
+
+[node name="ScoresModal" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Frame" parent="ScoresModal" instance=ExtResource("25_woodcard")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -230.0
+offset_right = 330.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ScoresModal/Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 42.0
+offset_right = -52.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="ScoresModal/Frame/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_font_sizes/font_size = 34
+text = "CAREER STATS & SCORES"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="ScoresModal/Frame/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseScoresBtn" type="Button" parent="ScoresModal/Frame/VBox"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CLOSE"

@@ -1,0 +1,227 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="2_woodcard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/TextDisplay.png" id="3_textdisp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/InGameMenusBlackBase.png" id="4_darkbase"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/GreenSlash.png" id="5_check"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/CoinIcon.png" id="6_coin"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Lock.png" id="7_lock"]
+
+[node name="LevelCard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 660.0
+offset_bottom = 508.0
+theme = ExtResource("1_theme")
+
+[node name="WoodFrame" parent="." instance=ExtResource("2_woodcard")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBanner" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 12.0
+offset_right = 630.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("3_textdisp")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="NumberLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 14.0
+offset_right = 606.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.32, 0.13, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.91, 0.72, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 56.0
+offset_right = 612.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.32, 0.13, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.91, 0.72, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 38
+text = "ROCKY MOUNTAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DarkRecess" type="TextureRect" parent="."]
+modulate = Color(0.28, 0.12, 0.05, 0.92)
+layout_mode = 0
+offset_left = 26.0
+offset_top = 130.0
+offset_right = 634.0
+offset_bottom = 384.0
+mouse_filter = 2
+texture = ExtResource("4_darkbase")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MissionsBox" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 144.0
+offset_right = 612.0
+offset_bottom = 372.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Row0" type="HBoxContainer" parent="MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="MissionsBox/Row0"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="MissionsBox/Row0"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "- Experience death!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Row1" type="HBoxContainer" parent="MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="MissionsBox/Row1"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="MissionsBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "- Pull off 5 perfect landings."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Row2" type="HBoxContainer" parent="MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="MissionsBox/Row2"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="MissionsBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "- Finish the stage without dying."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ScoreHeader" type="Label" parent="."]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 388.0
+offset_right = 276.0
+offset_bottom = 434.0
+theme_override_colors/font_color = Color(1, 0.84, 0.14, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="."]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 432.0
+offset_right = 276.0
+offset_bottom = 478.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatsRight" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 402.0
+offset_right = 602.0
+offset_bottom = 468.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="StatsRight"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TokensLabel" type="Label" parent="StatsRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "0"
+vertical_alignment = 1
+
+[node name="LockOverlay" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 48.0
+offset_top = 186.0
+offset_right = 612.0
+offset_bottom = 358.0
+mouse_filter = 2
+texture = ExtResource("7_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClickArea" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true

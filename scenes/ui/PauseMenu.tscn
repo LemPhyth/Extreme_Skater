@@ -1,0 +1,296 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="3_woodcard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/PauseTitle.png" id="4_title"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/InGameMenusBlackBase.png" id="5_darkbase"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/GreenSlashEndMenu.png" id="6_check"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButton.png" id="7_sqbtn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Play.png" id="8_play"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Retry.png" id="9_retry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Skip.png" id="10_skip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Home.png" id="11_home"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/InGameMenuNewsCounter.png" id="12_badge"]
+
+[node name="PauseMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="CenterCard" parent="." instance=ExtResource("3_woodcard")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -256.0
+offset_right = 352.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseTitle" type="TextureRect" parent="CenterCard"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 20.0
+offset_right = 482.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("4_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelLabel" type="Label" parent="CenterCard"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 78.0
+offset_right = 656.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(1, 0.92, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "01  ROCKY MOUNTAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DarkRecess" type="TextureRect" parent="CenterCard"]
+modulate = Color(0.26, 0.11, 0.05, 0.92)
+layout_mode = 0
+offset_left = 34.0
+offset_top = 122.0
+offset_right = 670.0
+offset_bottom = 346.0
+mouse_filter = 2
+texture = ExtResource("5_darkbase")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MissionsBox" type="VBoxContainer" parent="CenterCard"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 136.0
+offset_right = 650.0
+offset_bottom = 334.0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Row0" type="HBoxContainer" parent="CenterCard/MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row0"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="CenterCard/MissionsBox/Row0"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 23
+text = "- Experience death!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Row1" type="HBoxContainer" parent="CenterCard/MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row1"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="CenterCard/MissionsBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 23
+text = "- Pull off 5 perfect landings."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Row2" type="HBoxContainer" parent="CenterCard/MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row2"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="CenterCard/MissionsBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 23
+text = "- Finish the stage without dying."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterCard"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 368.0
+offset_right = 660.0
+offset_bottom = 478.0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ResumeBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(140, 102)
+layout_mode = 2
+pivot_offset = Vector2(70, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/ResumeBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -30.0
+offset_right = 28.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_play")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RetryBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(140, 102)
+layout_mode = 2
+pivot_offset = Vector2(70, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/RetryBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -30.0
+offset_right = 28.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_retry")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(140, 102)
+layout_mode = 2
+pivot_offset = Vector2(70, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/SkipBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -30.0
+offset_right = 28.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_skip")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipBadge" type="TextureRect" parent="CenterCard/ButtonsRow/SkipBtn"]
+layout_mode = 0
+offset_left = 98.0
+offset_top = -2.0
+offset_right = 136.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("12_badge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SkipCount" type="Label" parent="CenterCard/ButtonsRow/SkipBtn/SkipBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(140, 102)
+layout_mode = 2
+pivot_offset = Vector2(70, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/MenuBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -30.0
+offset_right = 26.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_home")
+expand_mode = 1
+stretch_mode = 5

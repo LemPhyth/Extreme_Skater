@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/destructible_trunk.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/NewTrunk.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_solid"]
+size = Vector2(36, 304)
+
+[sub_resource type="RectangleShape2D" id="Rect_break"]
+size = Vector2(60, 316)
+
+[node name="DestructibleTrunk" type="StaticBody2D"]
+z_index = 5
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Visuals" type="Node2D" parent="."]
+scale = Vector2(0.85, 1)
+
+[node name="TrunkTop" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, -76)
+texture = ExtResource("2_tex")
+
+[node name="TrunkBottom" type="Sprite2D" parent="Visuals"]
+position = Vector2(0, 76)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_solid")
+
+[node name="BreakArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakArea"]
+shape = SubResource("Rect_break")

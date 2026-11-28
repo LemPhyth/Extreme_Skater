@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/ambient_bird.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/Bird1.png" id="2_bird"]
+
+[sub_resource type="CircleShape2D" id="Circle_bird"]
+radius = 400.0
+
+[node name="AmbientBird" type="Area2D"]
+z_index = 12
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_script")
+
+[node name="BirdSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_bird")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_bird")

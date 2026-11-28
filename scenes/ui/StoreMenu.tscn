@@ -1,0 +1,774 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/store_menu.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/MenuBackground-x2.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_background.png" id="4_shopbg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_storeSign.png" id="5_sign"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_totalMoneyFrame.png" id="6_moneyframe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_moneyIcon.png" id="7_moneyicon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_closeButton.png" id="8_close"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_categoryButton_click.png" id="9_cat_light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_categoryButton_tricks.png" id="10_cat_tricks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_categoryButton_rider.png" id="11_cat_rider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_categoryButton_boards.png" id="12_cat_boards"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_categoryButton_skips.png" id="13_cat_skips"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_categoryButton_coins.png" id="14_cat_coins"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_arrow.png" id="15_arrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_itemViewFrame.png" id="16_viewframe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_lockIcon.png" id="17_lock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_unlockButton.png" id="18_unlockbtn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_unlockButtonText.png" id="19_unlocktxt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_selectedButtonText.png" id="20_selectedtxt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_infoTextFrame.png" id="21_infoframe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/Board.png" id="22_board"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/wheel.png" id="23_wheel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/BoardStore.png" id="24_boardstore"]
+
+[node name="StoreMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ShopFrame" type="Control" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 1248.0
+offset_bottom = 708.0
+mouse_filter = 2
+
+[node name="TL" type="TextureRect" parent="ShopFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_shopbg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TR" type="TextureRect" parent="ShopFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_shopbg")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="BL" type="TextureRect" parent="ShopFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("4_shopbg")
+expand_mode = 1
+stretch_mode = 0
+flip_v = true
+
+[node name="BR" type="TextureRect" parent="ShopFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+mouse_filter = 2
+texture = ExtResource("4_shopbg")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+flip_v = true
+
+[node name="StoreSign" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 0.0
+offset_right = 816.0
+offset_bottom = 104.0
+mouse_filter = 2
+texture = ExtResource("5_sign")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TotalMoneyFrame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.0
+offset_top = 40.0
+offset_right = 1068.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("6_moneyframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CoinsLabel" type="Label" parent="TotalMoneyFrame"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 4.0
+offset_right = 232.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_font_sizes/font_size = 30
+text = "0"
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1060.0
+offset_top = 14.0
+offset_right = 1164.0
+offset_bottom = 96.0
+pivot_offset = Vector2(52, 41)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_close")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LeftTabs" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 34.0
+offset_right = 358.0
+offset_bottom = 686.0
+theme_override_constants/separation = 6
+
+[node name="TabTricks" type="Control" parent="LeftTabs"]
+custom_minimum_size = Vector2(202, 124)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="LeftTabs/TabTricks"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="LeftTabs/TabTricks"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="Icon" type="TextureRect" parent="LeftTabs/TabTricks"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -20.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_cat_tricks")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="Button" parent="LeftTabs/TabTricks"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="TabRider" type="Control" parent="LeftTabs"]
+custom_minimum_size = Vector2(202, 124)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="LeftTabs/TabRider"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="LeftTabs/TabRider"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="Icon" type="TextureRect" parent="LeftTabs/TabRider"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -20.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_cat_rider")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="Button" parent="LeftTabs/TabRider"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="TabBoard" type="Control" parent="LeftTabs"]
+custom_minimum_size = Vector2(202, 124)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="LeftTabs/TabBoard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="LeftTabs/TabBoard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="Icon" type="TextureRect" parent="LeftTabs/TabBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -20.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_cat_boards")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="Button" parent="LeftTabs/TabBoard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="TabSkips" type="Control" parent="LeftTabs"]
+custom_minimum_size = Vector2(202, 124)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="LeftTabs/TabSkips"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="LeftTabs/TabSkips"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="Icon" type="TextureRect" parent="LeftTabs/TabSkips"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -20.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_cat_skips")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="Button" parent="LeftTabs/TabSkips"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="TabCoins" type="Control" parent="LeftTabs"]
+custom_minimum_size = Vector2(202, 124)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="LeftTabs/TabCoins"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="LeftTabs/TabCoins"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("9_cat_light")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="Icon" type="TextureRect" parent="LeftTabs/TabCoins"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = -20.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_cat_coins")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Btn" type="Button" parent="LeftTabs/TabCoins"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PrevArrow" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 174.0
+offset_right = 490.0
+offset_bottom = 356.0
+pivot_offset = Vector2(55, 91)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("15_arrow")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ItemViewFrame" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 494.0
+offset_top = 122.0
+offset_right = 1022.0
+offset_bottom = 408.0
+mouse_filter = 2
+
+[node name="BgLeft" type="TextureRect" parent="ItemViewFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("16_viewframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="ItemViewFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("16_viewframe")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="PreviewArt" type="TextureRect" parent="ItemViewFrame"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 26.0
+offset_right = 460.0
+offset_bottom = 258.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RiderComposite" type="Control" parent="ItemViewFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BoardDeck" type="TextureRect" parent="ItemViewFrame/RiderComposite"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 198.0
+offset_right = 352.0
+offset_bottom = 240.0
+mouse_filter = 2
+texture = ExtResource("22_board")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WheelLeft" type="TextureRect" parent="ItemViewFrame/RiderComposite"]
+layout_mode = 0
+offset_left = 166.0
+offset_top = 204.0
+offset_right = 222.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("23_wheel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WheelRight" type="TextureRect" parent="ItemViewFrame/RiderComposite"]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 204.0
+offset_right = 362.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("23_wheel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RiderSprite" type="TextureRect" parent="ItemViewFrame/RiderComposite"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = -54.0
+offset_right = 504.0
+offset_bottom = 336.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoardComposite" type="Control" parent="ItemViewFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProfileDeck" type="TextureRect" parent="ItemViewFrame/BoardComposite"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 48.0
+offset_right = 348.0
+offset_bottom = 88.0
+mouse_filter = 2
+texture = ExtResource("22_board")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileWheelL" type="TextureRect" parent="ItemViewFrame/BoardComposite"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 56.0
+offset_right = 228.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("23_wheel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileWheelR" type="TextureRect" parent="ItemViewFrame/BoardComposite"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 56.0
+offset_right = 354.0
+offset_bottom = 110.0
+mouse_filter = 2
+texture = ExtResource("23_wheel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomDeckArt" type="TextureRect" parent="ItemViewFrame/BoardComposite"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 122.0
+offset_right = 410.0
+offset_bottom = 246.0
+mouse_filter = 2
+texture = ExtResource("24_boardstore")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubBadge" type="TextureRect" parent="ItemViewFrame"]
+visible = false
+layout_mode = 0
+offset_left = 148.0
+offset_top = 208.0
+offset_right = 380.0
+offset_bottom = 256.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="ItemViewFrame"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 236.0
+offset_bottom = 70.0
+theme_override_constants/separation = 10
+
+[node name="PriceCoin" type="TextureRect" parent="ItemViewFrame/PriceRow"]
+custom_minimum_size = Vector2(44, 42)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_moneyicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="ItemViewFrame/PriceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_font_sizes/font_size = 30
+text = "100"
+vertical_alignment = 1
+
+[node name="LockIcon" type="TextureRect" parent="ItemViewFrame"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 24.0
+offset_right = 472.0
+offset_bottom = 88.0
+mouse_filter = 2
+texture = ExtResource("17_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IndexLabel" type="Label" parent="ItemViewFrame"]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 236.0
+offset_right = 472.0
+offset_bottom = 270.0
+theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 0.9)
+theme_override_font_sizes/font_size = 20
+text = "1 / 8"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="NextArrow" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1026.0
+offset_top = 174.0
+offset_right = 1136.0
+offset_bottom = 356.0
+pivot_offset = Vector2(55, 91)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("15_arrow")
+ignore_texture_size = true
+stretch_mode = 5
+flip_h = true
+
+[node name="ActionButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 412.0
+offset_right = 966.0
+offset_bottom = 510.0
+pivot_offset = Vector2(208, 49)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_unlockbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ActionText" type="TextureRect" parent="ActionButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -18.0
+offset_right = 92.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("19_unlocktxt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActionFallbackLabel" type="Label" parent="ActionButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.45, 0.16, 0.04, 1)
+theme_override_colors/font_outline_color = Color(1, 0.92, 0.72, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "GET FREE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectedBadge" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 602.0
+offset_top = 426.0
+offset_right = 914.0
+offset_bottom = 496.0
+mouse_filter = 2
+texture = ExtResource("20_selectedtxt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoFrame" type="Control" parent="."]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 516.0
+offset_right = 1070.0
+offset_bottom = 674.0
+mouse_filter = 2
+
+[node name="BgLeft" type="TextureRect" parent="InfoFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("21_infoframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="InfoFrame"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("21_infoframe")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="InfoLabel" type="Label" parent="InfoFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = 18.0
+offset_right = -54.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
+theme_override_font_sizes/font_size = 24
+text = "Name: Board Slide\nWho needs wheels, when you have 'skillz'."
+vertical_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,519 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/pack_select.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/MenuBackground-x2.png" id="3_bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="4_woodcard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/TextDisplay.png" id="5_textdisp"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/Pack0-x2.png" id="6_p0"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/Pack1-x2.png" id="7_p1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/Pack2-x2.png" id="8_p2"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/PackComingSoon-x2.png" id="9_p3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Lock.png" id="10_lock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/VerticalPole.png" id="11_pole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/BackButton.png" id="12_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_arrow.png" id="13_arrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_totalMoneyFrame.png" id="14_coinframe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/CoinIcon.png" id="15_coin"]
+
+[node name="PackSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CarouselViewport" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CarouselTrack" type="Control" parent="CarouselViewport"]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 3000.0
+offset_bottom = 550.0
+
+[node name="PackCard0" type="Control" parent="CarouselViewport/CarouselTrack"]
+layout_mode = 0
+offset_right = 656.0
+offset_bottom = 508.0
+
+[node name="WoodFrame" parent="CarouselViewport/CarouselTrack/PackCard0" instance=ExtResource("4_woodcard")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBanner" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard0"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 14.0
+offset_right = 622.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("5_textdisp")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Title" type="Label" parent="CarouselViewport/CarouselTrack/PackCard0"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 34.0
+offset_right = 602.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.32, 0.13, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.91, 0.72, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 42
+text = "PARKS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackArt" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard0"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 146.0
+offset_right = 570.0
+offset_bottom = 446.0
+mouse_filter = 2
+texture = ExtResource("6_p0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="CarouselViewport/CarouselTrack/PackCard0"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 448.0
+offset_right = 584.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "★ 0 / 24   |   0 / 8 LEVELS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockOverlay" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard0"]
+visible = false
+layout_mode = 0
+offset_left = 52.0
+offset_top = 224.0
+offset_right = 604.0
+offset_bottom = 404.0
+mouse_filter = 2
+texture = ExtResource("10_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClickArea" type="Button" parent="CarouselViewport/CarouselTrack/PackCard0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackCard1" type="Control" parent="CarouselViewport/CarouselTrack"]
+layout_mode = 0
+offset_left = 710.0
+offset_right = 1366.0
+offset_bottom = 508.0
+
+[node name="WoodFrame" parent="CarouselViewport/CarouselTrack/PackCard1" instance=ExtResource("4_woodcard")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBanner" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard1"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 14.0
+offset_right = 622.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("5_textdisp")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Title" type="Label" parent="CarouselViewport/CarouselTrack/PackCard1"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 34.0
+offset_right = 602.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.32, 0.13, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.91, 0.72, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 40
+text = "JUNGLE ADVENTURES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackArt" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard1"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 146.0
+offset_right = 570.0
+offset_bottom = 446.0
+mouse_filter = 2
+texture = ExtResource("7_p1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="CarouselViewport/CarouselTrack/PackCard1"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 448.0
+offset_right = 584.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "★ 0 / 105   |   0 / 35 LEVELS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockOverlay" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard1"]
+visible = false
+layout_mode = 0
+offset_left = 52.0
+offset_top = 224.0
+offset_right = 604.0
+offset_bottom = 404.0
+mouse_filter = 2
+texture = ExtResource("10_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClickArea" type="Button" parent="CarouselViewport/CarouselTrack/PackCard1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackCard2" type="Control" parent="CarouselViewport/CarouselTrack"]
+layout_mode = 0
+offset_left = 1420.0
+offset_right = 2076.0
+offset_bottom = 508.0
+
+[node name="WoodFrame" parent="CarouselViewport/CarouselTrack/PackCard2" instance=ExtResource("4_woodcard")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBanner" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard2"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 14.0
+offset_right = 622.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("5_textdisp")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Title" type="Label" parent="CarouselViewport/CarouselTrack/PackCard2"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 34.0
+offset_right = 602.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.32, 0.13, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.91, 0.72, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 42
+text = "URBAN MAYHEM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackArt" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard2"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 146.0
+offset_right = 570.0
+offset_bottom = 446.0
+mouse_filter = 2
+texture = ExtResource("8_p2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="CarouselViewport/CarouselTrack/PackCard2"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 448.0
+offset_right = 584.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "★ 0 / 105   |   0 / 35 LEVELS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockOverlay" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard2"]
+visible = false
+layout_mode = 0
+offset_left = 52.0
+offset_top = 224.0
+offset_right = 604.0
+offset_bottom = 404.0
+mouse_filter = 2
+texture = ExtResource("10_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClickArea" type="Button" parent="CarouselViewport/CarouselTrack/PackCard2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackCard3" type="Control" parent="CarouselViewport/CarouselTrack"]
+layout_mode = 0
+offset_left = 2130.0
+offset_right = 2786.0
+offset_bottom = 508.0
+
+[node name="WoodFrame" parent="CarouselViewport/CarouselTrack/PackCard3" instance=ExtResource("4_woodcard")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderBanner" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard3"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 14.0
+offset_right = 622.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("5_textdisp")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Title" type="Label" parent="CarouselViewport/CarouselTrack/PackCard3"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 34.0
+offset_right = 602.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.32, 0.13, 0.03, 1)
+theme_override_colors/font_outline_color = Color(1, 0.91, 0.72, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 42
+text = "LAVA MOUNTAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackArt" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard3"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 146.0
+offset_right = 570.0
+offset_bottom = 446.0
+mouse_filter = 2
+texture = ExtResource("9_p3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="Label" parent="CarouselViewport/CarouselTrack/PackCard3"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 448.0
+offset_right = 584.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 0.76, 0.48, 1)
+theme_override_font_sizes/font_size = 22
+text = "COMING SOON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockOverlay" type="TextureRect" parent="CarouselViewport/CarouselTrack/PackCard3"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 224.0
+offset_right = 604.0
+offset_bottom = 404.0
+mouse_filter = 2
+texture = ExtResource("10_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClickArea" type="Button" parent="CarouselViewport/CarouselTrack/PackCard3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PrevArrow" type="TextureButton" parent="."]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 246.0
+offset_right = 68.0
+offset_bottom = 342.0
+pivot_offset = Vector2(29, 48)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_arrow")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="NextArrow" type="TextureButton" parent="."]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 0
+offset_left = 1212.0
+offset_top = 246.0
+offset_right = 1270.0
+offset_bottom = 342.0
+pivot_offset = Vector2(29, 48)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_arrow")
+ignore_texture_size = true
+stretch_mode = 5
+flip_h = true
+
+[node name="BottomLeftPost" type="Control" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 562.0
+offset_right = 340.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Pole" type="TextureRect" parent="BottomLeftPost"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 2.0
+offset_right = 170.0
+offset_bottom = 162.0
+mouse_filter = 2
+texture = ExtResource("11_pole")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BackButton" type="TextureButton" parent="BottomLeftPost"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 34.0
+offset_right = 282.0
+offset_bottom = 132.0
+pivot_offset = Vector2(138, 49)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_back")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DotsRow" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 602.0
+offset_right = 872.0
+offset_bottom = 656.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Dot0" type="Button" parent="DotsRow"]
+custom_minimum_size = Vector2(104, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "PARKS"
+
+[node name="Dot1" type="Button" parent="DotsRow"]
+custom_minimum_size = Vector2(104, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "JUNGLE"
+
+[node name="Dot2" type="Button" parent="DotsRow"]
+custom_minimum_size = Vector2(104, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "URBAN"
+
+[node name="Dot3" type="Button" parent="DotsRow"]
+custom_minimum_size = Vector2(104, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "LAVA"
+
+[node name="HintLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 660.0
+offset_right = 920.0
+offset_bottom = 696.0
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 0.9)
+theme_override_font_sizes/font_size = 19
+text = "CLICK CENTER CARD TO ENTER  ·  ARROWS TO BROWSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinsBadge" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1042.0
+offset_top = 616.0
+offset_right = 1244.0
+offset_bottom = 664.0
+mouse_filter = 2
+texture = ExtResource("14_coinframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CoinsLabel" type="Label" parent="CoinsBadge"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 4.0
+offset_right = 194.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 25
+text = "0"
+vertical_alignment = 1

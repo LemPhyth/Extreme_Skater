@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/checkpoint.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/florestSprites/CheckpointMarker.png" id="2_marker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/CheckPointFlame1.png" id="3_flame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/CheckpointBurts.png" id="4_burst"]
+
+[sub_resource type="RectangleShape2D" id="Rect_cp"]
+size = Vector2(96, 260)
+
+[node name="Checkpoint" type="Area2D"]
+z_index = 5
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_script")
+
+[node name="MarkerSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -28)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("2_marker")
+
+[node name="FlameSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -72)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_flame")
+
+[node name="BurstSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -64)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_burst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("Rect_cp")

@@ -1,0 +1,418 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/end_menu.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="3_woodcard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/FinishingLevel_Awesome.png" id="4_grade"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/NewBestScore.png" id="5_newbest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/InGameMenusBlackBase.png" id="6_darkbase"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/GreenSlashEndMenu.png" id="7_check"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/AchievementsImpactLight.png" id="8_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/CoinsCaught.png" id="9_caught"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/TotalCoins.png" id="10_total"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButton.png" id="11_sqbtn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Home.png" id="12_home"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Retry.png" id="13_retry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Next.png" id="14_next"]
+
+[node name="EndMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="CenterCard" parent="." instance=ExtResource("3_woodcard")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -368.0
+offset_top = -282.0
+offset_right = 368.0
+offset_bottom = 282.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GradeTex" type="TextureRect" parent="CenterCard"]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 10.0
+offset_right = 532.0
+offset_bottom = 122.0
+pivot_offset = Vector2(164, 56)
+mouse_filter = 2
+texture = ExtResource("4_grade")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NewBestTex" type="TextureRect" parent="CenterCard"]
+visible = false
+layout_mode = 0
+offset_left = 516.0
+offset_top = 20.0
+offset_right = 716.0
+offset_bottom = 96.0
+rotation = -0.14
+pivot_offset = Vector2(100, 38)
+mouse_filter = 2
+texture = ExtResource("5_newbest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LevelLabel" type="Label" parent="CenterCard"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 120.0
+offset_right = 688.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(1, 0.92, 0.42, 1)
+theme_override_font_sizes/font_size = 24
+text = "01  ROCKY MOUNTAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DarkRecess" type="TextureRect" parent="CenterCard"]
+modulate = Color(0.26, 0.11, 0.05, 0.92)
+layout_mode = 0
+offset_left = 36.0
+offset_top = 158.0
+offset_right = 700.0
+offset_bottom = 336.0
+mouse_filter = 2
+texture = ExtResource("6_darkbase")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MissionsBox" type="VBoxContainer" parent="CenterCard"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 168.0
+offset_right = 682.0
+offset_bottom = 328.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Row0" type="HBoxContainer" parent="CenterCard/MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="IconWrap" type="Control" parent="CenterCard/MissionsBox/Row0"]
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="CenterCard/MissionsBox/Row0/IconWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row0/IconWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="CenterCard/MissionsBox/Row0"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "- Experience death!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Row1" type="HBoxContainer" parent="CenterCard/MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="IconWrap" type="Control" parent="CenterCard/MissionsBox/Row1"]
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="CenterCard/MissionsBox/Row1/IconWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row1/IconWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="CenterCard/MissionsBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "- Pull off 5 perfect landings."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Row2" type="HBoxContainer" parent="CenterCard/MissionsBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="IconWrap" type="Control" parent="CenterCard/MissionsBox/Row2"]
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="CenterCard/MissionsBox/Row2/IconWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_glow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row2/IconWrap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_check")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="CenterCard/MissionsBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "- Finish the stage without dying."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StatsRow" type="HBoxContainer" parent="CenterCard"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 344.0
+offset_right = 688.0
+offset_bottom = 434.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ScoreCol" type="VBoxContainer" parent="CenterCard/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="ScoreHeader" type="Label" parent="CenterCard/StatsRow/ScoreCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.14, 1)
+theme_override_font_sizes/font_size = 24
+text = "SCORE"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="CenterCard/StatsRow/ScoreCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="CenterCard/StatsRow/ScoreCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "BEST: 0"
+horizontal_alignment = 1
+
+[node name="CaughtCol" type="HBoxContainer" parent="CenterCard/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CaughtIcon" type="TextureRect" parent="CenterCard/StatsRow/CaughtCol"]
+custom_minimum_size = Vector2(68, 46)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_caught")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinsAddedLabel" type="Label" parent="CenterCard/StatsRow/CaughtCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.35, 1)
+theme_override_font_sizes/font_size = 30
+text = "+0"
+vertical_alignment = 1
+
+[node name="TotalCol" type="HBoxContainer" parent="CenterCard/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TotalIcon" type="TextureRect" parent="CenterCard/StatsRow/TotalCol"]
+custom_minimum_size = Vector2(78, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_total")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TotalCoinsLabel" type="Label" parent="CenterCard/StatsRow/TotalCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "0"
+vertical_alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="CenterCard"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 440.0
+offset_right = 664.0
+offset_bottom = 544.0
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="MenuBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(156, 102)
+layout_mode = 2
+pivot_offset = Vector2(78, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/MenuBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -32.0
+offset_right = 28.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_home")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RetryBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(156, 102)
+layout_mode = 2
+pivot_offset = Vector2(78, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/RetryBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -32.0
+offset_right = 30.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_retry")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NextBtn" type="TextureButton" parent="CenterCard/ButtonsRow"]
+custom_minimum_size = Vector2(156, 102)
+layout_mode = 2
+pivot_offset = Vector2(78, 51)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_sqbtn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CenterCard/ButtonsRow/NextBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -28.0
+offset_right = 32.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_next")
+expand_mode = 1
+stretch_mode = 5
