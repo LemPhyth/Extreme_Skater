@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	light_sprite.rotation += delta * 1.4
 	burst_sprite.rotation -= delta * 0.9
-	var pulse := 0.5 + 0.08 * sin(_t * 4.0)
+	var pulse := 1.0 + 0.12 * sin(_t * 4.0)
 	light_sprite.scale = Vector2.ONE * pulse
 
 

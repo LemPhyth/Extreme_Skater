@@ -1,0 +1,758 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/tutorials/tutorial_overlay.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/Device.png" id="3_device"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/TextBallon.png" id="4_balloon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/Rider.png" id="5_rider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/LeftHand.png" id="6_lefthand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/TiltArrow.png" id="7_tiltarrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/DragLight.png" id="8_draglight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/ClickLight.png" id="9_clicklight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/Finger.png" id="10_finger"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutotialsGeneric/PointingArrow.png" id="11_arrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/AwesomeStuntsTutorials/Ground1.png" id="12_g1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/AwesomeStuntsTutorials/Ground2.png" id="13_g2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/AwesomeStuntsTutorials/Ground3.png" id="14_g3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/AwesomeStuntsTutorials/Rail.png" id="15_rail"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Heli.png" id="16_heli"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Text_H.png" id="17_th"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Text_o.png" id="18_to"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Text_ld.png" id="19_tld"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Text_Hold.png" id="20_thold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Text_Your.png" id="21_tyour"]
+[ext_resource type="Texture2D" path="res://assets/sprites/TutorialsSpecific/Text_Finger.png" id="22_tfinger"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_card"]
+bg_color = Color(0.11, 0.07, 0.04, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.92, 0.66, 0.24, 0.96)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stage"]
+bg_color = Color(0.06, 0.09, 0.13, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.56, 0.68, 0.45)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_cat"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.24, 0.14, 0.06, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.24, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_keycap"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22, 0.14, 0.06, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.96, 0.76, 0.28, 0.95)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="TutorialOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="PreviewBackdrop" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.15, 0.22, 1)
+
+[node name="PreviewHeader" type="Label" parent="PreviewBackdrop"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -460.0
+offset_top = 34.0
+offset_right = 460.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "EXTREME SKATER  ·  INTERACTIVE TUTORIAL PREVIEW"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PreviewFooter" type="Label" parent="PreviewBackdrop"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -72.0
+offset_right = 460.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.76, 0.9, 1, 0.92)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Press A / D (or Left / Right) to cycle all 32 level tutorials"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -384.0
+offset_top = 132.0
+offset_right = 384.0
+offset_bottom = 386.0
+grow_horizontal = 2
+pivot_offset = Vector2(384, 127)
+mouse_filter = 2
+
+[node name="CardBg" type="Panel" parent="CardRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_card")
+
+[node name="AccentStrip" type="ColorRect" parent="CardRoot"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 750.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(1, 0.84, 0.22, 0.95)
+
+[node name="DemoStage" type="Control" parent="CardRoot"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 304.0
+offset_bottom = 238.0
+mouse_filter = 2
+
+[node name="StageBg" type="Panel" parent="CardRoot/DemoStage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_stage")
+
+[node name="DevicePivot" type="Control" parent="CardRoot/DemoStage"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 34.0
+offset_right = 253.0
+offset_bottom = 192.0
+pivot_offset = Vector2(109, 79)
+mouse_filter = 2
+
+[node name="DeviceFrame" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_device")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ScreenClip" type="Control" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.158
+anchor_top = 0.045
+anchor_right = 0.842
+anchor_bottom = 0.953
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SkyBg" type="ColorRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.32, 0.78, 0.98, 1)
+
+[node name="TunnelBar" type="ColorRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 172.0
+offset_bottom = 52.0
+mouse_filter = 2
+color = Color(0.24, 0.18, 0.12, 0.96)
+
+[node name="RopeLine" type="Line2D" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+visible = false
+width = 4.0
+default_color = Color(0.48, 0.3, 0.12, 1)
+
+[node name="GroundLayer" type="Control" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Ground1" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/GroundLayer"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 106.0
+offset_right = 156.0
+offset_bottom = 144.0
+mouse_filter = 2
+texture = ExtResource("12_g1")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Ground2" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/GroundLayer"]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 106.0
+offset_right = 312.0
+offset_bottom = 144.0
+mouse_filter = 2
+texture = ExtResource("13_g2")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Ground3" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/GroundLayer"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 106.0
+offset_right = 468.0
+offset_bottom = 144.0
+mouse_filter = 2
+texture = ExtResource("14_g3")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RailLayer" type="Control" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rail0" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/RailLayer"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 110.0
+offset_right = 64.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("15_rail")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Rail1" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/RailLayer"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 110.0
+offset_right = 128.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("15_rail")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Rail2" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/RailLayer"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 110.0
+offset_right = 192.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("15_rail")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Rail3" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/RailLayer"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 110.0
+offset_right = 256.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("15_rail")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HeliSprite" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 118.0
+offset_bottom = 42.0
+pivot_offset = Vector2(44, 18)
+mouse_filter = 2
+texture = ExtResource("16_heli")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShieldGlow" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+visible = false
+modulate = Color(0.28, 0.95, 1, 0.85)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 128.0
+offset_bottom = 126.0
+pivot_offset = Vector2(54, 54)
+mouse_filter = 2
+texture = ExtResource("9_clicklight")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RiderPivot" type="Control" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 26.0
+offset_right = 119.0
+offset_bottom = 114.0
+pivot_offset = Vector2(44, 44)
+mouse_filter = 2
+
+[node name="BoardSprite" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/RiderPivot"]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 58.0
+offset_right = 80.0
+offset_bottom = 84.0
+pivot_offset = Vector2(36, 13)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RiderSprite" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot/DeviceFrame/ScreenClip/RiderPivot"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 80.0
+offset_bottom = 84.0
+pivot_offset = Vector2(36, 40)
+mouse_filter = 2
+texture = ExtResource("5_rider")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftHandSprite" type="TextureRect" parent="CardRoot/DemoStage/DevicePivot"]
+visible = false
+layout_mode = 0
+offset_left = -18.0
+offset_top = 20.0
+offset_right = 54.0
+offset_bottom = 134.0
+pivot_offset = Vector2(36, 57)
+mouse_filter = 2
+texture = ExtResource("6_lefthand")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GestureOverlay" type="Control" parent="CardRoot/DemoStage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TiltArrowSprite" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 54.0
+offset_top = 34.0
+offset_right = 234.0
+offset_bottom = 188.0
+pivot_offset = Vector2(90, 77)
+mouse_filter = 2
+texture = ExtResource("7_tiltarrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DragLightSprite" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 126.0
+offset_top = 68.0
+offset_right = 162.0
+offset_bottom = 154.0
+pivot_offset = Vector2(18, 43)
+mouse_filter = 2
+texture = ExtResource("8_draglight")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClickLightSprite" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 114.0
+offset_top = 82.0
+offset_right = 174.0
+offset_bottom = 142.0
+pivot_offset = Vector2(30, 30)
+mouse_filter = 2
+texture = ExtResource("9_clicklight")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FingerSprite" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 110.0
+offset_top = 104.0
+offset_right = 214.0
+offset_bottom = 169.0
+pivot_offset = Vector2(96, 18)
+mouse_filter = 2
+texture = ExtResource("10_finger")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArrowPrimary" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 192.0
+offset_top = 74.0
+offset_right = 258.0
+offset_bottom = 104.0
+pivot_offset = Vector2(33, 15)
+mouse_filter = 2
+texture = ExtResource("11_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArrowSecondary" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 192.0
+offset_top = 118.0
+offset_right = 258.0
+offset_bottom = 148.0
+pivot_offset = Vector2(33, 15)
+mouse_filter = 2
+texture = ExtResource("11_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CalloutSingle" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 44.0
+offset_top = 6.0
+offset_right = 244.0
+offset_bottom = 36.0
+pivot_offset = Vector2(100, 15)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CalloutHoldWave" type="Control" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 92.0
+offset_top = 188.0
+offset_right = 196.0
+offset_bottom = 218.0
+mouse_filter = 2
+
+[node name="LetterH" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay/CalloutHoldWave"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 22.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("17_th")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LetterO" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay/CalloutHoldWave"]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 4.0
+offset_right = 45.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("18_to")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LetterLd" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay/CalloutHoldWave"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 102.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("19_tld")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CalloutHoldYourFinger" type="HBoxContainer" parent="CardRoot/DemoStage/GestureOverlay"]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 272.0
+offset_bottom = 34.0
+pivot_offset = Vector2(128, 14)
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="WordHold" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay/CalloutHoldYourFinger"]
+custom_minimum_size = Vector2(56, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("20_thold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WordYour" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay/CalloutHoldYourFinger"]
+custom_minimum_size = Vector2(62, 22)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("21_tyour")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WordFinger" type="TextureRect" parent="CardRoot/DemoStage/GestureOverlay/CalloutHoldYourFinger"]
+custom_minimum_size = Vector2(94, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("22_tfinger")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoColumn" type="VBoxContainer" parent="CardRoot"]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 16.0
+offset_right = 752.0
+offset_bottom = 238.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="CardRoot/InfoColumn"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="CategoryPanel" type="PanelContainer" parent="CardRoot/InfoColumn/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_cat")
+
+[node name="CategoryLabel" type="Label" parent="CardRoot/InfoColumn/HeaderRow/CategoryPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "AWESOME STUNT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CardRoot/InfoColumn/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.92, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "SWITCH 180"
+vertical_alignment = 1
+clip_text = true
+
+[node name="DismissButton" type="Button" parent="CardRoot/InfoColumn/HeaderRow"]
+custom_minimum_size = Vector2(58, 28)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+text = "OK"
+
+[node name="BalloonFrame" type="TextureRect" parent="CardRoot/InfoColumn"]
+modulate = Color(0.92, 0.94, 0.98, 0.96)
+custom_minimum_size = Vector2(436, 118)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("4_balloon")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BalloonMargin" type="MarginContainer" parent="CardRoot/InfoColumn/BalloonFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="BalloonVBox" type="VBoxContainer" parent="CardRoot/InfoColumn/BalloonFrame/BalloonMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Line1Label" type="Label" parent="CardRoot/InfoColumn/BalloonFrame/BalloonMargin/BalloonVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "Swipe horizontally in the air"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Line2Label" type="Label" parent="CardRoot/InfoColumn/BalloonFrame/BalloonMargin/BalloonVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "to perform a SWITCH 180!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Line3Label" type="Label" parent="CardRoot/InfoColumn/BalloonFrame/BalloonMargin/BalloonVBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.93, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FooterRow" type="HBoxContainer" parent="CardRoot/InfoColumn"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="KeyCapPanel" type="PanelContainer" parent="CardRoot/InfoColumn/FooterRow"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_keycap")
+
+[node name="KeyCapLabel" type="Label" parent="CardRoot/InfoColumn/FooterRow/KeyCapPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.32, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "K / E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PcDescLabel" type="Label" parent="CardRoot/InfoColumn/FooterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.94, 0.86, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "Press K or E in mid-air to spin a Switch 180!"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TimerTrack" type="ColorRect" parent="CardRoot"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 244.0
+offset_right = 750.0
+offset_bottom = 248.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.14)
+
+[node name="TimerFill" type="ColorRect" parent="CardRoot/TimerTrack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.84, 0.22, 0.9)

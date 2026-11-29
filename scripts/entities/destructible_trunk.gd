@@ -74,14 +74,14 @@ func rebuild() -> void:
 	else:
 		tex = TEX_BREAK_FOREST if is_destructible else TEX_SOLID_FOREST
 
-	# Original DestructibleEntity uses two stacked trunk sprites (~304 world units at horizontalSize=1.0)
+	# Exact DestructibleEntity::initWithPos: two stacked 44x160 trunk sprites = 44x320 px at horizontal_size=1.0
 	trunk_top.texture = tex
 	trunk_bottom.texture = tex
 	visuals.visible = not is_invisible and not _broken
-	visuals.scale = Vector2(0.85, horizontal_size)
+	visuals.scale = Vector2(1.0, horizontal_size)
 
 	var w := 36.0
-	var h := 304.0 * horizontal_size
+	var h := 320.0 * horizontal_size
 	var r1 := RectangleShape2D.new()
 	r1.size = Vector2(w, h)
 	solid_col.shape = r1
@@ -116,7 +116,9 @@ func _on_break_area_entered(body: Node2D) -> void:
 	var impact_perp := absf(vel.normalized().dot(trunk_axis.orthogonal())) if vel.length() > 10.0 else 0.0
 	var is_barrier_hit := impact_perp > 0.55 and vel.length() > 260.0
 
-	if has_fever or is_barrier_hit:
+	if has_fever or s.is_invincible_hero() or is_barrier_hit:
+		if has_fever or s.is_invincible_hero():
+			s.play_smash_effect(global_position, 1.0)
 		shatter(vel)
 
 
@@ -142,7 +144,7 @@ func shatter(impact_vel: Vector2) -> void:
 		gib.angular_velocity = randf_range(-10.0, 10.0)
 		var sp := Sprite2D.new()
 		sp.texture = gib_textures[i]
-		sp.scale = Vector2(0.75, 0.75)
+		sp.scale = Vector2.ONE
 		gib.add_child(sp)
 		var cs := CollisionShape2D.new()
 		var sh := CircleShape2D.new()

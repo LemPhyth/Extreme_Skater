@@ -47,7 +47,7 @@ func reset_state() -> void:
 	_collected = false
 	visible = true
 	set_deferred("monitoring", true)
-	sprite.scale = Vector2(0.55, 0.55)
+	sprite.scale = Vector2.ONE
 	sprite.modulate = Color.WHITE
 
 
@@ -75,6 +75,6 @@ func _on_body_entered(body: Node2D) -> void:
 		collected.emit(self, is_gold)
 		var tw := create_tween()
 		tw.set_parallel(true)
-		tw.tween_property(sprite, "scale", Vector2(1.0, 1.0), 0.18)
+		tw.tween_property(sprite, "scale", Vector2(1.6, 1.6), 0.18)
 		tw.tween_property(sprite, "modulate:a", 0.0, 0.18)
 		tw.chain().tween_callback(func(): visible = false)

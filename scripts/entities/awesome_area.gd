@@ -23,6 +23,7 @@ signal exited_awesome(area: AwesomeArea)
 
 @onready var collider: CollisionShape2D = $CollisionShape2D
 var _triggered: bool = false
+var _entered_audio_active: bool = false
 var _player_bodies_inside: int = 0
 
 
@@ -42,6 +43,7 @@ func rebuild() -> void:
 
 func reset_state() -> void:
 	_triggered = false
+	_entered_audio_active = false
 	_player_bodies_inside = 0
 
 
@@ -54,8 +56,12 @@ func _on_body_entered(body: Node2D) -> void:
 	if _triggered and not repeatable:
 		return
 	_triggered = true
+	_entered_audio_active = true
 	if bonus_points > 0 or bonus_name != "":
 		SoundManager.play_sfx("special_area_feedback", -3.0)
+		SoundManager.play_sfx("awesome_in", -5.0)
+	elif not invisible:
+		SoundManager.play_sfx("awesome_in", -5.0)
 	entered_awesome.emit(self)
 
 
@@ -64,4 +70,8 @@ func _on_body_exited(body: Node2D) -> void:
 		return
 	_player_bodies_inside = maxi(0, _player_bodies_inside - 1)
 	if _player_bodies_inside == 0:
+		if _entered_audio_active:
+			_entered_audio_active = false
+			if bonus_points > 0 or bonus_name != "" or not invisible:
+				SoundManager.play_sfx("awesome_out", -5.0)
 		exited_awesome.emit(self)

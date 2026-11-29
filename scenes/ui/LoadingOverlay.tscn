@@ -1,0 +1,192 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/loading_overlay.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/MenuBackground-x2.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/Logo.png" id="4_logo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/SmallQuarterBase.png" id="5_smallq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/BlackBase.png" id="6_black"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/loadingframe-x2.png" id="7_frame"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/loadingbar-x2.png" id="8_bar"]
+
+[node name="LoadingOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+modulate = Color(0.54, 0.44, 0.36, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.02, 0.01, 0.45)
+
+[node name="CenterStack" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -270.0
+offset_right = 360.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="LogoArt" type="TextureRect" parent="CenterStack"]
+custom_minimum_size = Vector2(440, 224)
+layout_mode = 2
+size_flags_horizontal = 4
+pivot_offset = Vector2(220, 112)
+mouse_filter = 2
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Plaque" type="Control" parent="CenterStack"]
+custom_minimum_size = Vector2(680, 240)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TL" type="TextureRect" parent="CenterStack/Plaque"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+texture = ExtResource("5_smallq")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TR" type="TextureRect" parent="CenterStack/Plaque"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+mouse_filter = 2
+texture = ExtResource("5_smallq")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="BL" type="TextureRect" parent="CenterStack/Plaque"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_smallq")
+expand_mode = 1
+stretch_mode = 0
+flip_v = true
+
+[node name="BR" type="TextureRect" parent="CenterStack/Plaque"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_smallq")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+flip_v = true
+
+[node name="InnerRecess" type="TextureRect" parent="CenterStack/Plaque"]
+modulate = Color(1, 1, 1, 0.86)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 24.0
+offset_right = -34.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_black")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="CenterStack/Plaque"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 30.0
+offset_right = -48.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterStack/Plaque/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.06, 0.01, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "LOADING..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterStack/Plaque/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 0.95)
+theme_override_font_sizes/font_size = 20
+text = "PREPARING SKATE PARK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarContainer" type="CenterContainer" parent="CenterStack/Plaque/VBox"]
+custom_minimum_size = Vector2(540, 74)
+layout_mode = 2
+
+[node name="LoadingBar" type="TextureProgressBar" parent="CenterStack/Plaque/VBox/BarContainer"]
+custom_minimum_size = Vector2(444, 62)
+layout_mode = 2
+pivot_offset = Vector2(222, 31)
+max_value = 100.0
+step = 0.1
+value = 65.0
+texture_under = ExtResource("7_frame")
+texture_progress = ExtResource("8_bar")
+
+[node name="PercentLabel" type="Label" parent="CenterStack/Plaque/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 20
+text = "65%"
+horizontal_alignment = 1
+vertical_alignment = 1

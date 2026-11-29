@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="2_script"]
@@ -11,8 +11,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/AchivementsDisplay.png" id="9_achbar"]
 [ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/RetryButton.png" id="10_retry"]
 [ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/PauseButton.png" id="11_pause"]
-[ext_resource type="Texture2D" path="res://assets/textures/ui/hud_GrabButton-x2.png" id="12_grab"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/hud_GrabButton-x2.png" id="12_ropegrab"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/popupBG-x2.png" id="13_popupbg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/DarkDisplay.png" id="14_darkdisplay"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/GreenSlash.png" id="15_greenslash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/AchievementsEffect.png" id="16_acheffect"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/hud_grab.png" id="17_hudgrab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/ClickLight.png" id="18_clicklight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/HelpIcon_Circle.png" id="19_helpcircle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gameObjects/HelpIcon_Screens.png" id="20_helpscreens"]
 
 [node name="Hud" type="Control"]
 layout_mode = 3
@@ -79,34 +86,33 @@ text = "ROCKY MOUNTAIN"
 
 [node name="FeverMedallion" type="Control" parent="."]
 layout_mode = 0
-offset_left = 222.0
-offset_top = 10.0
-offset_right = 334.0
-offset_bottom = 122.0
-pivot_offset = Vector2(56, 56)
+offset_left = 206.0
+offset_top = 4.0
+offset_right = 350.0
+offset_bottom = 148.0
+pivot_offset = Vector2(72, 72)
 mouse_filter = 2
 
-[node name="FeverFlame" type="TextureRect" parent="FeverMedallion"]
-visible = false
+[node name="FeverBase" type="TextureRect" parent="FeverMedallion"]
 layout_mode = 0
-offset_left = -16.0
-offset_top = -22.0
-offset_right = 128.0
-offset_bottom = 132.0
+offset_left = 35.875
+offset_top = 35.025
+offset_right = 109.825
+offset_bottom = 108.975
+pivot_offset = Vector2(36.975, 36.975)
 mouse_filter = 2
-texture = ExtResource("4_flame")
+texture = ExtResource("5_fbase")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FeverBase" type="TextureRect" parent="FeverMedallion"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="FeverRider" type="TextureRect" parent="FeverMedallion"]
+layout_mode = 0
+offset_left = 52.875
+offset_top = 50.75
+offset_right = 89.425
+offset_bottom = 89.85
 mouse_filter = 2
-texture = ExtResource("5_fbase")
+texture = ExtResource("7_frider")
 expand_mode = 1
 stretch_mode = 5
 
@@ -121,10 +127,11 @@ mouse_filter = 2
 
 [node name="Orb0" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 36.0
-offset_top = -8.0
-offset_right = 76.0
-offset_bottom = 44.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -132,10 +139,12 @@ stretch_mode = 5
 
 [node name="Orb1" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 2.0
-offset_right = 102.0
-offset_bottom = 54.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 0.785398
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -143,10 +152,12 @@ stretch_mode = 5
 
 [node name="Orb2" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 72.0
-offset_top = 28.0
-offset_right = 112.0
-offset_bottom = 80.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 1.570796
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -154,10 +165,12 @@ stretch_mode = 5
 
 [node name="Orb3" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 54.0
-offset_right = 102.0
-offset_bottom = 106.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 2.356194
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -165,10 +178,12 @@ stretch_mode = 5
 
 [node name="Orb4" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 64.0
-offset_right = 76.0
-offset_bottom = 116.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 3.141593
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -176,10 +191,12 @@ stretch_mode = 5
 
 [node name="Orb5" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 54.0
-offset_right = 50.0
-offset_bottom = 106.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 3.926991
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -187,10 +204,12 @@ stretch_mode = 5
 
 [node name="Orb6" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 28.0
-offset_right = 40.0
-offset_bottom = 80.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 4.712389
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
@@ -198,23 +217,27 @@ stretch_mode = 5
 
 [node name="Orb7" type="TextureRect" parent="FeverMedallion/Orbs"]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 2.0
-offset_right = 50.0
-offset_bottom = 54.0
+offset_left = 50.325
+offset_top = 12.075
+offset_right = 93.675
+offset_bottom = 69.025
+rotation = 5.497787
+pivot_offset = Vector2(21.675, 59.925)
 mouse_filter = 2
 texture = ExtResource("6_fbar")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FeverRider" type="TextureRect" parent="FeverMedallion"]
+[node name="FeverFlame" type="TextureRect" parent="FeverMedallion"]
+visible = false
 layout_mode = 0
-offset_left = 32.0
-offset_top = 30.0
-offset_right = 80.0
-offset_bottom = 82.0
+offset_left = 38.425
+offset_top = 13.35
+offset_right = 124.275
+offset_bottom = 106.85
+pivot_offset = Vector2(33.575, 58.65)
 mouse_filter = 2
-texture = ExtResource("7_frider")
+texture = ExtResource("4_flame")
 expand_mode = 1
 stretch_mode = 5
 
@@ -296,11 +319,23 @@ texture = ExtResource("9_achbar")
 expand_mode = 1
 stretch_mode = 0
 
+[node name="MissionCheck" type="TextureRect" parent="MissionBanner"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 37.0
+offset_right = 56.0
+offset_bottom = 73.0
+pivot_offset = Vector2(18, 18)
+mouse_filter = 2
+texture = ExtResource("15_greenslash")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="MissionText" type="Label" parent="MissionBanner"]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 38.0
-offset_right = 554.0
+offset_left = 62.0
+offset_top = 36.0
+offset_right = 556.0
 offset_bottom = 76.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.01, 1)
@@ -308,6 +343,68 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 21
 text = "Experience death!"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionEffect" type="TextureRect" parent="MissionBanner"]
+visible = false
+layout_mode = 0
+offset_left = -20.0
+offset_top = 16.0
+offset_right = 168.0
+offset_bottom = 90.0
+pivot_offset = Vector2(94, 37)
+mouse_filter = 2
+texture = ExtResource("16_acheffect")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RunTimerPanel" type="TextureRect" parent="."]
+self_modulate = Color(0.22, 0.16, 0.12, 0.86)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -336.0
+offset_top = 20.0
+offset_right = -164.0
+offset_bottom = 68.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("14_darkdisplay")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TimerRow" type="HBoxContainer" parent="RunTimerPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = -12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TimerTitle" type="Label" parent="RunTimerPanel/TimerRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.14, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "TIME"
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="RunTimerPanel/TimerRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.04, 0.01, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "00:00.0"
 vertical_alignment = 1
 
 [node name="TopRight" type="HBoxContainer" parent="."]
@@ -361,22 +458,41 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GrabButton" type="TextureButton" parent="."]
-modulate = Color(1, 1, 1, 0.78)
+modulate = Color(1, 1, 1, 0.88)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -132.0
-offset_top = -206.0
-offset_right = -18.0
-offset_bottom = -34.0
+offset_left = -134.0
+offset_top = -138.0
+offset_right = -22.0
+offset_bottom = -26.0
 grow_horizontal = 0
 grow_vertical = 0
+pivot_offset = Vector2(56, 56)
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("12_grab")
+texture_normal = ExtResource("17_hudgrab")
 ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ClickLight" type="TextureRect" parent="GrabButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(76, 76)
+mouse_filter = 2
+texture = ExtResource("18_clicklight")
+expand_mode = 1
 stretch_mode = 5
 
 [node name="TutorialBanner" type="TextureRect" parent="."]
@@ -387,10 +503,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -390.0
-offset_top = -104.0
-offset_right = 390.0
-offset_bottom = -22.0
+offset_left = -380.0
+offset_top = -156.0
+offset_right = 380.0
+offset_bottom = -74.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -415,18 +531,158 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="HelpCard" type="TextureRect" parent="."]
+visible = false
+self_modulate = Color(0.18, 0.14, 0.11, 0.92)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -242.0
+offset_right = 492.0
+offset_bottom = -66.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("14_darkdisplay")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CardMargin" type="VBoxContainer" parent="HelpCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 14.0
+offset_right = -22.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="HelpCard/CardMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderIcon" type="TextureRect" parent="HelpCard/CardMargin/HeaderRow"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("20_helpscreens")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderLabel" type="Label" parent="HelpCard/CardMargin/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "CONTROLS GUIDE"
+
+[node name="IconsRow" type="HBoxContainer" parent="HelpCard/CardMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="BoardGrabIcon" type="TextureRect" parent="HelpCard/CardMargin/IconsRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_hudgrab")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BoardGrabDesc" type="Label" parent="HelpCard/CardMargin/IconsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "J / Btn: Board Grab"
+vertical_alignment = 1
+
+[node name="RopeGrabIcon" type="TextureRect" parent="HelpCard/CardMargin/IconsRow"]
+custom_minimum_size = Vector2(38, 42)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_ropegrab")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RopeGrabDesc" type="Label" parent="HelpCard/CardMargin/IconsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Hold J: Rope"
+vertical_alignment = 1
+
+[node name="KeysBody" type="Label" parent="HelpCard/CardMargin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+text = "A/D: Lean & Flip  ·  S: Crouch  ·  SPACE: Jump
+K: 180 / Heli  ·  L: Pop Shove It  ·  F: No Feet
+R: Retry Level  ·  ESC / P: Pause"
+autowrap_mode = 3
+
+[node name="HelpButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -58.0
+offset_right = 64.0
+offset_bottom = -12.0
+grow_vertical = 0
+pivot_offset = Vector2(23, 23)
+tooltip_text = "Toggle Controls Guide"
+mouse_default_cursor_shape = 2
+
+[node name="HelpCircle" type="TextureRect" parent="HelpButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(23, 23)
+mouse_filter = 2
+texture = ExtResource("19_helpcircle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HelpScreens" type="TextureRect" parent="HelpButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("20_helpscreens")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="ControlsHint" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 22.0
-offset_top = -36.0
-offset_right = 760.0
-offset_bottom = -10.0
+offset_left = 74.0
+offset_top = -46.0
+offset_right = 980.0
+offset_bottom = -18.0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.85, 0.85)
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 0.88)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 16
-text = "A/D: Lean  ·  S: Crouch  ·  SPACE: Jump  ·  J: Grab  ·  K: 180  ·  L: Shove  ·  R: Retry"
+theme_override_font_sizes/font_size = 15
+text = "A/D: Lean  ·  S: Crouch  ·  SPACE: Jump  ·  J: Grab  ·  K: 180  ·  L: Shove  ·  F: No Feet  ·  R: Retry"
+vertical_alignment = 1

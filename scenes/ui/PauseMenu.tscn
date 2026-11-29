@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="2_script"]
@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Skip.png" id="10_skip"]
 [ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/SquareButtonIcon_Home.png" id="11_home"]
 [ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/InGameMenuNewsCounter.png" id="12_badge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/VerticalPole.png" id="13_pole"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/ChangeRiderButton.png" id="14_changerider"]
+[ext_resource type="Texture2D" path="res://assets/sprites/InGameMenus/ChangeBoardButton.png" id="15_changeboard"]
 
 [node name="PauseMenu" type="Control"]
 visible = false
@@ -33,6 +36,43 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.58)
 
+[node name="LeftPole" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -274.0
+offset_top = -318.0
+offset_right = -218.0
+offset_bottom = 368.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_pole")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="RightPole" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 218.0
+offset_top = -318.0
+offset_right = 274.0
+offset_bottom = 368.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_pole")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
 [node name="CenterCard" parent="." instance=ExtResource("3_woodcard")]
 layout_mode = 1
 anchors_preset = 8
@@ -41,18 +81,18 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -352.0
-offset_top = -256.0
+offset_top = -280.0
 offset_right = 352.0
-offset_bottom = 256.0
+offset_bottom = 280.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PauseTitle" type="TextureRect" parent="CenterCard"]
 layout_mode = 0
 offset_left = 222.0
-offset_top = 20.0
+offset_top = 18.0
 offset_right = 482.0
-offset_bottom = 74.0
+offset_bottom = 70.0
 mouse_filter = 2
 texture = ExtResource("4_title")
 expand_mode = 1
@@ -61,11 +101,11 @@ stretch_mode = 5
 [node name="LevelLabel" type="Label" parent="CenterCard"]
 layout_mode = 0
 offset_left = 48.0
-offset_top = 78.0
+offset_top = 72.0
 offset_right = 656.0
-offset_bottom = 114.0
+offset_bottom = 106.0
 theme_override_colors/font_color = Color(1, 0.92, 0.42, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 23
 text = "01  ROCKY MOUNTAIN"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -74,9 +114,9 @@ vertical_alignment = 1
 modulate = Color(0.26, 0.11, 0.05, 0.92)
 layout_mode = 0
 offset_left = 34.0
-offset_top = 122.0
+offset_top = 112.0
 offset_right = 670.0
-offset_bottom = 346.0
+offset_bottom = 294.0
 mouse_filter = 2
 texture = ExtResource("5_darkbase")
 expand_mode = 1
@@ -85,11 +125,11 @@ stretch_mode = 0
 [node name="MissionsBox" type="VBoxContainer" parent="CenterCard"]
 layout_mode = 0
 offset_left = 54.0
-offset_top = 136.0
+offset_top = 122.0
 offset_right = 650.0
-offset_bottom = 334.0
+offset_bottom = 284.0
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Row0" type="HBoxContainer" parent="CenterCard/MissionsBox"]
@@ -98,7 +138,7 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row0"]
-custom_minimum_size = Vector2(40, 36)
+custom_minimum_size = Vector2(36, 32)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("6_check")
@@ -108,7 +148,7 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="CenterCard/MissionsBox/Row0"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "- Experience death!"
 vertical_alignment = 1
 autowrap_mode = 3
@@ -119,7 +159,7 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row1"]
-custom_minimum_size = Vector2(40, 36)
+custom_minimum_size = Vector2(36, 32)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("6_check")
@@ -129,7 +169,7 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="CenterCard/MissionsBox/Row1"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "- Pull off 5 perfect landings."
 vertical_alignment = 1
 autowrap_mode = 3
@@ -140,7 +180,7 @@ mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="Check" type="TextureRect" parent="CenterCard/MissionsBox/Row2"]
-custom_minimum_size = Vector2(40, 36)
+custom_minimum_size = Vector2(36, 32)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("6_check")
@@ -150,17 +190,59 @@ stretch_mode = 5
 [node name="Text" type="Label" parent="CenterCard/MissionsBox/Row2"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 21
 text = "- Finish the stage without dying."
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="LoadoutRow" type="HBoxContainer" parent="CenterCard"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 304.0
+offset_right = 656.0
+offset_bottom = 374.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="ChangeRiderBtn" type="TextureButton" parent="CenterCard/LoadoutRow"]
+custom_minimum_size = Vector2(214, 68)
+layout_mode = 2
+pivot_offset = Vector2(107, 34)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("14_changerider")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ChangeBoardBtn" type="TextureButton" parent="CenterCard/LoadoutRow"]
+custom_minimum_size = Vector2(214, 68)
+layout_mode = 2
+pivot_offset = Vector2(107, 34)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("15_changeboard")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="StatusHintLabel" type="Label" parent="CenterCard"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 380.0
+offset_right = 668.0
+offset_bottom = 410.0
+pivot_offset = Vector2(316, 15)
+theme_override_colors/font_color = Color(1, 0.94, 0.66, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.05, 0.01, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "RIDER: RIDER   |   BOARD: STARTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="ButtonsRow" type="HBoxContainer" parent="CenterCard"]
 layout_mode = 0
 offset_left = 44.0
-offset_top = 368.0
+offset_top = 420.0
 offset_right = 660.0
-offset_bottom = 478.0
+offset_bottom = 524.0
 theme_override_constants/separation = 18
 alignment = 1
 

@@ -1,14 +1,18 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/backgroundTop.png" id="1_top"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/backgroundBottom.png" id="2_bot"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/FarColumns.png" id="3_fc"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/FarColumns_Bridge.png" id="4_fb"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/NearColumns.png" id="5_nc"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/NearColumns_Bridge.png" id="6_nb"]
+[ext_resource type="Script" path="res://scenes/world/parallax_controller.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/backgroundTop.png" id="2_top"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/backgroundBottom.png" id="3_bot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/FarColumns.png" id="4_fc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/FarColumns_Bridge.png" id="5_fb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/NearColumns.png" id="6_nc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme2Parallax/NearColumns_Bridge.png" id="7_nb"]
 
 [node name="ParallaxTheme2" type="Node2D"]
 z_index = -500
+script = ExtResource("1_ctrl")
+downward_wrap_layer = NodePath("WallBottom")
+downward_wrap_step = 563.0
 
 [node name="SkyCanvas" type="CanvasLayer" parent="."]
 layer = -100
@@ -19,58 +23,210 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.21, 0.24, 0.29, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="WallBottom" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.08, 0.06)
-repeat_size = Vector2(900, 563)
+z_index = -2
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(1800, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="WallBottom"]
-position = Vector2(0, 220)
-texture = ExtResource("2_bot")
+[node name="Row0_A" type="Sprite2D" parent="WallBottom"]
+position = Vector2(0, 100)
+texture = ExtResource("3_bot")
 centered = false
+
+[node name="Row0_B" type="Sprite2D" parent="WallBottom"]
+position = Vector2(900, 100)
+texture = ExtResource("3_bot")
+centered = false
+flip_h = true
+
+[node name="Row1_A" type="Sprite2D" parent="WallBottom"]
+position = Vector2(0, 663)
+texture = ExtResource("3_bot")
+centered = false
+
+[node name="Row1_B" type="Sprite2D" parent="WallBottom"]
+position = Vector2(900, 663)
+texture = ExtResource("3_bot")
+centered = false
+flip_h = true
+
+[node name="Row2_A" type="Sprite2D" parent="WallBottom"]
+position = Vector2(0, 1226)
+texture = ExtResource("3_bot")
+centered = false
+
+[node name="Row2_B" type="Sprite2D" parent="WallBottom"]
+position = Vector2(900, 1226)
+texture = ExtResource("3_bot")
+centered = false
+flip_h = true
 
 [node name="WallTop" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.08, 0.06)
-repeat_size = Vector2(900, 0)
+z_index = -2
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(1800, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="WallTop"]
-position = Vector2(0, -290)
-texture = ExtResource("1_top")
+[node name="TileA" type="Sprite2D" parent="WallTop"]
+position = Vector2(0, -410)
+texture = ExtResource("2_top")
 centered = false
+
+[node name="TileB" type="Sprite2D" parent="WallTop"]
+position = Vector2(900, -410)
+texture = ExtResource("2_top")
+centered = false
+flip_h = true
 
 [node name="FarStructures" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.18, 0.12)
-repeat_size = Vector2(720, 0)
+z_index = -1
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(1600, 1635)
 repeat_times = 3
 
-[node name="Column" type="Sprite2D" parent="FarStructures"]
-position = Vector2(0, -180)
-scale = Vector2(1.2, 2.2)
-texture = ExtResource("3_fc")
+[node name="ColL_0" type="Sprite2D" parent="FarStructures"]
+position = Vector2(208, 0)
+texture = ExtResource("4_fc")
 centered = false
 
-[node name="Bridge" type="Sprite2D" parent="FarStructures"]
-position = Vector2(40, -60)
-scale = Vector2(1.9, 1.4)
-texture = ExtResource("4_fb")
+[node name="ColL_1" type="Sprite2D" parent="FarStructures"]
+position = Vector2(208, 545)
+texture = ExtResource("4_fc")
+centered = false
+
+[node name="ColL_2" type="Sprite2D" parent="FarStructures"]
+position = Vector2(208, 1090)
+texture = ExtResource("4_fc")
+centered = false
+
+[node name="Bridge_0" type="Sprite2D" parent="FarStructures"]
+position = Vector2(256, 0)
+scale = Vector2(1.078, 1)
+texture = ExtResource("5_fb")
+centered = false
+
+[node name="Bridge_1" type="Sprite2D" parent="FarStructures"]
+position = Vector2(256, 545)
+scale = Vector2(1.078, 1)
+texture = ExtResource("5_fb")
+centered = false
+
+[node name="ColR_0" type="Sprite2D" parent="FarStructures"]
+position = Vector2(639, 0)
+texture = ExtResource("4_fc")
+centered = false
+
+[node name="ColR_1" type="Sprite2D" parent="FarStructures"]
+position = Vector2(639, 545)
+texture = ExtResource("4_fc")
+centered = false
+
+[node name="ColR_2" type="Sprite2D" parent="FarStructures"]
+position = Vector2(639, 1090)
+texture = ExtResource("4_fc")
 centered = false
 
 [node name="NearStructures" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.32, 0.22)
-repeat_size = Vector2(960, 0)
-repeat_times = 3
+z_index = 0
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(2700, 1635)
+repeat_times = 2
 
-[node name="Column" type="Sprite2D" parent="NearStructures"]
-position = Vector2(120, -240)
-scale = Vector2(1.2, 2.5)
-texture = ExtResource("5_nc")
+[node name="Col1L_0" type="Sprite2D" parent="NearStructures"]
+position = Vector2(81, 0)
+texture = ExtResource("6_nc")
 centered = false
 
-[node name="Bridge" type="Sprite2D" parent="NearStructures"]
-position = Vector2(170, 40)
-scale = Vector2(1.3, 1.2)
-texture = ExtResource("6_nb")
+[node name="Col1L_1" type="Sprite2D" parent="NearStructures"]
+position = Vector2(81, 545)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col1L_2" type="Sprite2D" parent="NearStructures"]
+position = Vector2(81, 1090)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Bridge1_0" type="Sprite2D" parent="NearStructures"]
+position = Vector2(156, 0)
+scale = Vector2(1.075, 1)
+texture = ExtResource("7_nb")
+centered = false
+
+[node name="Bridge1_1" type="Sprite2D" parent="NearStructures"]
+position = Vector2(156, 545)
+scale = Vector2(1.075, 1)
+texture = ExtResource("7_nb")
+centered = false
+
+[node name="Bridge1_2" type="Sprite2D" parent="NearStructures"]
+position = Vector2(156, 1090)
+scale = Vector2(1.075, 1)
+texture = ExtResource("7_nb")
+centered = false
+
+[node name="Col1R_0" type="Sprite2D" parent="NearStructures"]
+position = Vector2(825, 0)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col1R_1" type="Sprite2D" parent="NearStructures"]
+position = Vector2(825, 545)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col1R_2" type="Sprite2D" parent="NearStructures"]
+position = Vector2(825, 1090)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col2L_0" type="Sprite2D" parent="NearStructures"]
+position = Vector2(1431, 0)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col2L_1" type="Sprite2D" parent="NearStructures"]
+position = Vector2(1431, 545)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col2L_2" type="Sprite2D" parent="NearStructures"]
+position = Vector2(1431, 1090)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Bridge2_0" type="Sprite2D" parent="NearStructures"]
+position = Vector2(1506, 0)
+scale = Vector2(1.075, 1)
+texture = ExtResource("7_nb")
+centered = false
+
+[node name="Bridge2_1" type="Sprite2D" parent="NearStructures"]
+position = Vector2(1506, 545)
+scale = Vector2(1.075, 1)
+texture = ExtResource("7_nb")
+centered = false
+
+[node name="Bridge2_2" type="Sprite2D" parent="NearStructures"]
+position = Vector2(1506, 1090)
+scale = Vector2(1.075, 1)
+texture = ExtResource("7_nb")
+centered = false
+
+[node name="Col2R_0" type="Sprite2D" parent="NearStructures"]
+position = Vector2(2175, 0)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col2R_1" type="Sprite2D" parent="NearStructures"]
+position = Vector2(2175, 545)
+texture = ExtResource("6_nc")
+centered = false
+
+[node name="Col2R_2" type="Sprite2D" parent="NearStructures"]
+position = Vector2(2175, 1090)
+texture = ExtResource("6_nc")
 centered = false

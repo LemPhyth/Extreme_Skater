@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 		var idx := clampi(int(p * BURST_FRAMES.size()), 0, BURST_FRAMES.size() - 1)
 		burst_sprite.texture = BURST_FRAMES[idx]
 		burst_sprite.visible = true
-		burst_sprite.scale = Vector2.ONE * lerpf(0.45, 0.75, p)
+		burst_sprite.scale = Vector2.ONE * lerpf(0.85, 1.15, p)
 		burst_sprite.modulate.a = 1.0 - p * 0.7
 	else:
 		burst_sprite.visible = false

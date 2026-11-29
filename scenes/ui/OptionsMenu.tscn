@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/options_menu.gd" id="2_script"]
@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" path="res://assets/textures/ui/Cocos2D_Logo-x2.png" id="13_cocos"]
 [ext_resource type="Texture2D" path="res://assets/textures/ui/Box2D_Logo-x2.png" id="14_box2d"]
 [ext_resource type="PackedScene" path="res://scenes/ui/WoodCardFrame.tscn" id="15_woodcard"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/SmallQuarterBase.png" id="16_smallq"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Menus/BlackBase.png" id="17_blackbase"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ConfirmPopup.tscn" id="18_confirm"]
 
 [node name="OptionsMenu" type="Control"]
 layout_mode = 3
@@ -200,13 +203,30 @@ offset_top = 20.0
 offset_right = 1236.0
 offset_bottom = 296.0
 
+[node name="InnerRecess" type="TextureRect" parent="ControlsCard"]
+modulate = Color(1, 1, 1, 0.72)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 56.0
+offset_right = -28.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_blackbase")
+expand_mode = 1
+stretch_mode = 0
+
 [node name="VBox" type="VBoxContainer" parent="ControlsCard"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 40.0
-offset_top = 22.0
+offset_top = 20.0
 offset_right = -40.0
 offset_bottom = -20.0
 grow_horizontal = 2
@@ -224,10 +244,10 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
-theme_override_font_sizes/font_size = 18
-text = "A / D: Lean & Flip    ·    S: Crouch / Manual    ·    SPACE / W: Jump
-J: Grab (Indy / Superman / Dive)    ·    K: 180 Spin / Slide    ·    L: Shove / Heli
-R: Instant Retry    ·    ESC: Pause Menu"
+theme_override_font_sizes/font_size = 15
+text = "A/D: Lean & Flip  ·  S: Crouch / Manual  ·  SPACE/W: Jump
+J: Grab (Indy/Superman/Dive)  ·  K: 180/Heli/Slide  ·  L: Shove
+F/U: No Feet  ·  R: Instant Retry  ·  ESC: Pause Menu"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -240,89 +260,179 @@ alignment = 1
 [node name="UnlockBtn" type="Button" parent="ControlsCard/VBox/PortButtonsRow"]
 custom_minimum_size = Vector2(288, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "UNLOCK ALL 78 LEVELS: OFF"
 
 [node name="BonusCoinsBtn" type="Button" parent="ControlsCard/VBox/PortButtonsRow"]
 custom_minimum_size = Vector2(288, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 18
 text = "+1000 COINS (NOW: 0)"
 
-[node name="CreditsViewport" type="Control" parent="."]
-clip_contents = true
+[node name="CreditsCard" type="Control" parent="."]
 layout_mode = 0
 offset_left = 544.0
-offset_top = 314.0
+offset_top = 310.0
 offset_right = 1236.0
-offset_bottom = 704.0
+offset_bottom = 700.0
 mouse_filter = 2
 
-[node name="CreditsTrack" type="VBoxContainer" parent="CreditsViewport"]
+[node name="TL" type="TextureRect" parent="CreditsCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("16_smallq")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TR" type="TextureRect" parent="CreditsCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("16_smallq")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="BL" type="TextureRect" parent="CreditsCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("16_smallq")
+expand_mode = 1
+stretch_mode = 0
+flip_v = true
+
+[node name="BR" type="TextureRect" parent="CreditsCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -1.0
+mouse_filter = 2
+texture = ExtResource("16_smallq")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+flip_v = true
+
+[node name="DarkRecess" type="TextureRect" parent="CreditsCard"]
+modulate = Color(1, 1, 1, 0.86)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 24.0
+offset_right = -30.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_blackbase")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CreditsViewport" type="Control" parent="CreditsCard"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 28.0
+offset_right = -36.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CreditsTrack" type="VBoxContainer" parent="CreditsCard/CreditsViewport"]
 layout_mode = 0
-offset_left = 16.0
+offset_left = 10.0
 offset_top = 18.0
-offset_right = 676.0
-offset_bottom = 520.0
+offset_right = 610.0
+offset_bottom = 500.0
 theme_override_constants/separation = 14
 
-[node name="AllRights" type="Label" parent="CreditsViewport/CreditsTrack"]
+[node name="AllRights" type="Label" parent="CreditsCard/CreditsViewport/CreditsTrack"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 26
 text = "ALL RIGHTS RESERVED"
 horizontal_alignment = 1
 
-[node name="MiniclipLogo" type="TextureRect" parent="CreditsViewport/CreditsTrack"]
-custom_minimum_size = Vector2(260, 74)
+[node name="MiniclipLogo" type="TextureRect" parent="CreditsCard/CreditsViewport/CreditsTrack"]
+custom_minimum_size = Vector2(250, 70)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("12_miniclip")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DesignHeader" type="Label" parent="CreditsViewport/CreditsTrack"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
-theme_override_font_sizes/font_size = 24
-text = "GAME DESIGN"
-horizontal_alignment = 1
-
-[node name="DesignNames" type="Label" parent="CreditsViewport/CreditsTrack"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "MIGUEL BARREIRO  ·  MINICLIP PORTUGAL"
-horizontal_alignment = 1
-
-[node name="TechHeader" type="Label" parent="CreditsViewport/CreditsTrack"]
+[node name="DesignHeader" type="Label" parent="CreditsCard/CreditsViewport/CreditsTrack"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
 theme_override_font_sizes/font_size = 22
+text = "GAME DESIGN"
+horizontal_alignment = 1
+
+[node name="DesignNames" type="Label" parent="CreditsCard/CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "MIGUEL BARREIRO  ·  MINICLIP PORTUGAL"
+horizontal_alignment = 1
+
+[node name="TechHeader" type="Label" parent="CreditsCard/CreditsViewport/CreditsTrack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.12, 1)
+theme_override_font_sizes/font_size = 21
 text = "ORIGINAL ENGINE TECH"
 horizontal_alignment = 1
 
-[node name="LogosRow" type="HBoxContainer" parent="CreditsViewport/CreditsTrack"]
+[node name="LogosRow" type="HBoxContainer" parent="CreditsCard/CreditsViewport/CreditsTrack"]
 layout_mode = 2
 theme_override_constants/separation = 36
 alignment = 1
 
-[node name="CocosLogo" type="TextureRect" parent="CreditsViewport/CreditsTrack/LogosRow"]
-custom_minimum_size = Vector2(180, 50)
+[node name="CocosLogo" type="TextureRect" parent="CreditsCard/CreditsViewport/CreditsTrack/LogosRow"]
+custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
 texture = ExtResource("13_cocos")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Box2dLogo" type="TextureRect" parent="CreditsViewport/CreditsTrack/LogosRow"]
-custom_minimum_size = Vector2(165, 50)
+[node name="Box2dLogo" type="TextureRect" parent="CreditsCard/CreditsViewport/CreditsTrack/LogosRow"]
+custom_minimum_size = Vector2(165, 48)
 layout_mode = 2
 texture = ExtResource("14_box2d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PortHeader" type="Label" parent="CreditsViewport/CreditsTrack"]
+[node name="PortHeader" type="Label" parent="CreditsCard/CreditsViewport/CreditsTrack"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 21
 text = "GODOT 4.6 PRESERVATION PORT"
 horizontal_alignment = 1
+
+[node name="ConfirmPopup" parent="." instance=ExtResource("18_confirm")]
+visible = false
+layout_mode = 1

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/pack_select.gd" id="2_script"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_arrow.png" id="13_arrow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_totalMoneyFrame.png" id="14_coinframe"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Menus/CoinIcon.png" id="15_coin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ConfirmPopup.tscn" id="16_confirm"]
 
 [node name="PackSelect" type="Control"]
 layout_mode = 3
@@ -487,13 +488,13 @@ text = "LAVA"
 
 [node name="HintLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 360.0
+offset_left = 340.0
 offset_top = 660.0
-offset_right = 920.0
+offset_right = 940.0
 offset_bottom = 696.0
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 0.9)
-theme_override_font_sizes/font_size = 19
-text = "CLICK CENTER CARD TO ENTER  ·  ARROWS TO BROWSE"
+theme_override_font_sizes/font_size = 18
+text = "DRAG / SCROLL / ARROWS TO BROWSE  ·  CLICK CENTER CARD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -517,3 +518,7 @@ offset_bottom = 44.0
 theme_override_font_sizes/font_size = 25
 text = "0"
 vertical_alignment = 1
+
+[node name="ConfirmPopup" parent="." instance=ExtResource("16_confirm")]
+visible = false
+layout_mode = 1

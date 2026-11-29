@@ -1,11 +1,15 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/background.png" id="1_bg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/closer.png" id="2_closer"]
-[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/LowerTile.png" id="3_lower"]
+[ext_resource type="Script" path="res://scenes/world/parallax_controller.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/background.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/closer.png" id="3_closer"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Theme1Parallax/LowerTile.png" id="4_lower"]
 
 [node name="ParallaxTheme1" type="Node2D"]
 z_index = -500
+script = ExtResource("1_ctrl")
+downward_wrap_layer = NodePath("LowerFill")
+downward_wrap_step = 818.4
 
 [node name="SkyCanvas" type="CanvasLayer" parent="."]
 layer = -100
@@ -19,34 +23,62 @@ grow_vertical = 2
 color = Color(0.776471, 0.933333, 1, 1)
 
 [node name="FarMountains" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.06, 0.04)
-repeat_size = Vector2(1440, 0)
-repeat_times = 3
+z_index = 0
+scroll_scale = Vector2(0.06, 0.06)
+repeat_size = Vector2(2880, 0)
+repeat_times = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="FarMountains"]
-position = Vector2(0, -140)
+[node name="TileA" type="Sprite2D" parent="FarMountains"]
+position = Vector2(0, -340)
 scale = Vector2(3, 3)
-texture = ExtResource("1_bg")
+texture = ExtResource("2_bg")
 centered = false
 
-[node name="LowerFill" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.22, 0.14)
-repeat_size = Vector2(1056, 818)
-repeat_times = 3
+[node name="TileB" type="Sprite2D" parent="FarMountains"]
+position = Vector2(1440, -340)
+scale = Vector2(3, 3)
+texture = ExtResource("2_bg")
+centered = false
+flip_h = true
 
-[node name="Sprite2D" type="Sprite2D" parent="LowerFill"]
-position = Vector2(0, 520)
+[node name="LowerFill" type="Parallax2D" parent="."]
+z_index = 0
+scroll_scale = Vector2(0.25, 0.25)
+repeat_size = Vector2(1056, 0)
+repeat_times = 4
+
+[node name="Tile0" type="Sprite2D" parent="LowerFill"]
+position = Vector2(0, 540)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("3_lower")
+texture = ExtResource("4_lower")
+centered = false
+
+[node name="Tile1" type="Sprite2D" parent="LowerFill"]
+position = Vector2(0, 1358)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("4_lower")
+centered = false
+
+[node name="Tile2" type="Sprite2D" parent="LowerFill"]
+position = Vector2(0, 2176)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("4_lower")
+centered = false
+
+[node name="Tile3" type="Sprite2D" parent="LowerFill"]
+position = Vector2(0, 2994)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("4_lower")
 centered = false
 
 [node name="ForestTrees" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.22, 0.14)
+z_index = 1
+scroll_scale = Vector2(0.25, 0.25)
 repeat_size = Vector2(1056, 0)
-repeat_times = 3
+repeat_times = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="ForestTrees"]
-position = Vector2(0, -210)
+position = Vector2(0, -140)
 scale = Vector2(1.1, 1.1)
-texture = ExtResource("2_closer")
+texture = ExtResource("3_closer")
 centered = false

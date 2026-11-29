@@ -40,12 +40,12 @@ func rebuild() -> void:
 	visual.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	visual.region_enabled = true
 	var tex_h := float(tex.get_height())
-	var scale_y := height / maxf(1.0, tex_h)
-	visual.scale = Vector2(scale_y, scale_y)
-	visual.region_rect = Rect2(0, 0, width / maxf(0.1, scale_y), tex_h)
+	# Exact TriggerSpikes::init (bIphone4=true): native 1.0x HD texture (height = 84 px), tiled horizontally by width
+	visual.scale = Vector2.ONE
+	visual.region_rect = Rect2(0, 0, width, tex_h)
 
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(width * 0.88, height * 0.72)
+	rect.size = Vector2(width * 0.88, maxf(height * 0.85, tex_h * 0.68))
 	collider.shape = rect
 
 

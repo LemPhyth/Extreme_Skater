@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/store_menu.gd" id="2_script"]
@@ -24,6 +24,12 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/Board.png" id="22_board"]
 [ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/wheel.png" id="23_wheel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/BoardDefault/BoardStore.png" id="24_boardstore"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_skipsCoinsButton.png" id="25_packbg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_buyButton.png" id="26_buy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_buyButton_click.png" id="27_buyclick"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ConfirmPopup.tscn" id="28_confirm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LoadingOverlay.tscn" id="29_loading"]
+[ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_skipIcon.png" id="30_skipicon"]
 
 [node name="StoreMenu" type="Control"]
 layout_mode = 3
@@ -685,9 +691,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -92.0
+offset_left = -102.0
 offset_top = -18.0
-offset_right = 92.0
+offset_right = 102.0
 offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -695,22 +701,6 @@ mouse_filter = 2
 texture = ExtResource("19_unlocktxt")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="ActionFallbackLabel" type="Label" parent="ActionButton"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.45, 0.16, 0.04, 1)
-theme_override_colors/font_outline_color = Color(1, 0.92, 0.72, 0.8)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
-text = "GET FREE"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="SelectedBadge" type="TextureRect" parent="."]
 visible = false
@@ -723,6 +713,485 @@ mouse_filter = 2
 texture = ExtResource("20_selectedtxt")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="SkipsCoinsGrid" type="GridContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 390.0
+offset_top = 122.0
+offset_right = 1126.0
+offset_bottom = 502.0
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="PackCard0" type="Control" parent="SkipsCoinsGrid"]
+custom_minimum_size = Vector2(358, 182)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="CardSelectBtn" type="Button" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackArt" type="TextureRect" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 20.0
+offset_right = 166.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("30_skipicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PackBadge" type="TextureRect" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 22.0
+offset_right = 328.0
+offset_bottom = 78.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 114.0
+offset_right = 176.0
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="SkipsCoinsGrid/PackCard0/PriceRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_moneyicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="SkipsCoinsGrid/PackCard0/PriceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "100"
+vertical_alignment = 1
+
+[node name="BuyBtn" type="TextureButton" parent="SkipsCoinsGrid/PackCard0"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 92.0
+offset_right = 326.0
+offset_bottom = 162.0
+pivot_offset = Vector2(70, 35)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("26_buy")
+texture_pressed = ExtResource("27_buyclick")
+texture_hover = ExtResource("27_buyclick")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BuyLabel" type="Label" parent="SkipsCoinsGrid/PackCard0/BuyBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.24, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "BUY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackCard1" type="Control" parent="SkipsCoinsGrid"]
+custom_minimum_size = Vector2(358, 182)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="CardSelectBtn" type="Button" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackArt" type="TextureRect" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 20.0
+offset_right = 166.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("30_skipicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PackBadge" type="TextureRect" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 22.0
+offset_right = 328.0
+offset_bottom = 78.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 114.0
+offset_right = 176.0
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="SkipsCoinsGrid/PackCard1/PriceRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_moneyicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="SkipsCoinsGrid/PackCard1/PriceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "250"
+vertical_alignment = 1
+
+[node name="BuyBtn" type="TextureButton" parent="SkipsCoinsGrid/PackCard1"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 92.0
+offset_right = 326.0
+offset_bottom = 162.0
+pivot_offset = Vector2(70, 35)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("26_buy")
+texture_pressed = ExtResource("27_buyclick")
+texture_hover = ExtResource("27_buyclick")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BuyLabel" type="Label" parent="SkipsCoinsGrid/PackCard1/BuyBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.24, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "BUY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackCard2" type="Control" parent="SkipsCoinsGrid"]
+custom_minimum_size = Vector2(358, 182)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="CardSelectBtn" type="Button" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackArt" type="TextureRect" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 20.0
+offset_right = 166.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("30_skipicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PackBadge" type="TextureRect" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 22.0
+offset_right = 328.0
+offset_bottom = 78.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 114.0
+offset_right = 176.0
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="SkipsCoinsGrid/PackCard2/PriceRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_moneyicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="SkipsCoinsGrid/PackCard2/PriceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "400"
+vertical_alignment = 1
+
+[node name="BuyBtn" type="TextureButton" parent="SkipsCoinsGrid/PackCard2"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 92.0
+offset_right = 326.0
+offset_bottom = 162.0
+pivot_offset = Vector2(70, 35)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("26_buy")
+texture_pressed = ExtResource("27_buyclick")
+texture_hover = ExtResource("27_buyclick")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BuyLabel" type="Label" parent="SkipsCoinsGrid/PackCard2/BuyBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.24, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "BUY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PackCard3" type="Control" parent="SkipsCoinsGrid"]
+custom_minimum_size = Vector2(358, 182)
+layout_mode = 2
+
+[node name="BgLeft" type="TextureRect" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_right = 1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BgRight" type="TextureRect" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+mouse_filter = 2
+texture = ExtResource("25_packbg")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+
+[node name="CardSelectBtn" type="Button" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="PackArt" type="TextureRect" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 20.0
+offset_right = 166.0
+offset_bottom = 96.0
+mouse_filter = 2
+texture = ExtResource("30_skipicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PackBadge" type="TextureRect" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 22.0
+offset_right = 328.0
+offset_bottom = 78.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 114.0
+offset_right = 176.0
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="SkipsCoinsGrid/PackCard3/PriceRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_moneyicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="SkipsCoinsGrid/PackCard3/PriceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 26
+text = "700"
+vertical_alignment = 1
+
+[node name="BuyBtn" type="TextureButton" parent="SkipsCoinsGrid/PackCard3"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 92.0
+offset_right = 326.0
+offset_bottom = 162.0
+pivot_offset = Vector2(70, 35)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("26_buy")
+texture_pressed = ExtResource("27_buyclick")
+texture_hover = ExtResource("27_buyclick")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BuyLabel" type="Label" parent="SkipsCoinsGrid/PackCard3/BuyBtn"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.24, 0.08, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "BUY"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="InfoFrame" type="Control" parent="."]
 layout_mode = 0
@@ -768,7 +1237,15 @@ offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 text = "Name: Board Slide\nWho needs wheels, when you have 'skillz'."
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="ConfirmPopup" parent="." instance=ExtResource("28_confirm")]
+visible = false
+layout_mode = 1
+
+[node name="LoadingOverlay" parent="." instance=ExtResource("29_loading")]
+visible = false
+layout_mode = 1

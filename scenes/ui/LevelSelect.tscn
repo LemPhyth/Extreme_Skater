@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Theme" uid="uid://bnciqjciky182" path="res://resources/ui_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="2_script"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_arrow.png" id="6_arrow"]
 [ext_resource type="Texture2D" path="res://assets/sprites/storemenu/shop_totalMoneyFrame.png" id="7_coinframe"]
 [ext_resource type="Texture2D" path="res://assets/sprites/Menus/CoinIcon.png" id="8_coin"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ConfirmPopup.tscn" id="9_confirm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LoadingOverlay.tscn" id="10_loading"]
 
 [node name="LevelSelect" type="Control"]
 layout_mode = 3
@@ -165,3 +167,11 @@ offset_bottom = 44.0
 theme_override_font_sizes/font_size = 25
 text = "0"
 vertical_alignment = 1
+
+[node name="ConfirmPopup" parent="." instance=ExtResource("9_confirm")]
+visible = false
+layout_mode = 1
+
+[node name="LoadingOverlay" parent="." instance=ExtResource("10_loading")]
+visible = false
+layout_mode = 1
